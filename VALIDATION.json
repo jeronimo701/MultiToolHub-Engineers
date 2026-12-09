@@ -1,0 +1,10 @@
+{
+  "version": "1.0.1",
+  "portableServerHealth": "passed",
+  "headlessUI": "printer/scanner panels rendered without JS errors",
+  "hardware": "Device lists were suppressed for screenshots; no print, serial connection, screen tests, shutdown or LAN activation performed",
+  "installer": "Extracted without installing; all application files match portable; runtime settings, database and logs absent",
+  "sources": "14 embedded project Python code objects match supplied sources",
+  "limits": "Real printers, scanners, COM/VFD, LAN discovery and actual installer execution were not tested",
+  "systemOnlyPATH": "Provided EXE ran with PATH containing only Windows and System32; PYTHONHOME/PYTHONPATH unset"
+}

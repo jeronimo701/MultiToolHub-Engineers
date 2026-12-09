@@ -1,0 +1,3219 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jeronimo701's MultiTool Hub Engineers</title>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #121d35;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --line: #2a3651;
+      --good: #34d399;
+      --bad: #fb7185;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 550px at -15% -20%, #1e3a8a 0%, transparent 55%),
+        radial-gradient(900px 500px at 110% -10%, #0ea5e9 0%, transparent 40%),
+        var(--bg);
+    }
+    .page { max-width: 1220px; margin: 24px auto; padding: 0 14px 30px; }
+    h1 { margin: 0 0 8px; }
+    .rainbow-title {
+      background: linear-gradient(90deg, #ef4444, #f59e0b, #22c55e, #06b6d4, #3b82f6, #a855f7, #ef4444);
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: rainbowShift 28s linear infinite;
+    }
+    @keyframes rainbowShift {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 300% 50%; }
+    }
+    .sub { color: var(--muted); margin: 0 0 16px; }
+    .control-bar {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 12px;
+      background: linear-gradient(160deg, #0f1a30 0%, #111b31 100%);
+    }
+    .topline { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; margin-bottom:12px; }
+    .header-right { display:flex; flex-direction:column; align-items:flex-end; gap:8px; min-width: 290px; }
+    .control-right { margin-bottom: 0; width: 100%; max-width: 430px; padding: 8px; }
+    .control-row { display:flex; gap:6px; justify-content:flex-end; flex-wrap:wrap; margin-top:0; }
+    .btn-small { padding: 6px 10px; font-size: 13px; }
+    .btn-stop {
+      border-color: #fb7185;
+      background: linear-gradient(90deg, #7f1d1d, #991b1b, #7f1d1d, #991b1b, #7f1d1d);
+      background-size: 260% 100%;
+      color: #ffe4e6;
+    }
+    .btn-warn {
+      border-color: #eab308;
+      color: #fef3c7;
+      background: linear-gradient(90deg, #7c5a03, #9a7407, #7c5a03, #9a7407, #7c5a03);
+      background-size: 260% 100%;
+    }
+    .btn-neutral {
+      border-color: #5b7ea8;
+      color: #dbeafe;
+      background: linear-gradient(90deg, #1f3a5f, #24466f, #1f3a5f);
+      background-size: 220% 100%;
+    }
+    .btn-random-shine {
+      animation: btnShinePulse 1.1s ease-in-out 1;
+    }
+    @keyframes btnShinePulse {
+      0% { background-position: 0% 50%; filter: brightness(1); }
+      45% { background-position: 100% 50%; filter: brightness(1.16); }
+      100% { background-position: 0% 50%; filter: brightness(1); }
+    }
+    .countdown {
+      font-family: Consolas, monospace;
+      font-size: 42px;
+      line-height: 1;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #60a5fa;
+      min-width: 190px;
+      text-align: right;
+      user-select: none;
+    }
+    .countdown.idle {
+      opacity: 0.45;
+      color: var(--muted) !important;
+    }
+    .countdown.active {
+      opacity: 1;
+    }
+    .tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .tab {
+      border: 1px solid var(--line);
+      background: #111a31;
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .tab.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      background: linear-gradient(160deg, #111b31 0%, var(--panel) 100%);
+    }
+    .section { display: none; }
+    .section.active { display: block; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+    label { font-size: 13px; color: var(--muted); display: block; margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%;
+      background: #0d1527;
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px;
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    button {
+      border: 1px solid var(--line);
+      background: #162643;
+      color: var(--text);
+      border-radius: 8px;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+    button:hover { filter: brightness(1.12); }
+    .status { margin-top: 8px; font-size: 14px; }
+    .status.ok { color: var(--good); }
+    .status.err { color: var(--bad); }
+    .images { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-top: 10px; }
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #0c1425;
+      padding: 8px;
+      cursor: pointer;
+    }
+    .card.active {
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.22);
+      background: #132443;
+    }
+    .card img { width: 100%; height: 120px; object-fit: contain; background: #050a15; border-radius: 6px; }
+    .mono { font-family: Consolas, monospace; font-size: 12px; overflow-wrap: anywhere; word-break: break-word; }
+    .info-card { border: 1px solid var(--line); border-radius: 10px; padding: 10px; margin-top: 10px; background: #0c1425; }
+    .info-cell {
+      border: 1px solid #456391;
+      border-radius: 9px;
+      background: rgba(11, 28, 52, 0.55);
+      padding: 8px 10px;
+    }
+    .preserve-lines { white-space: pre-wrap; }
+    .stream-view {
+      min-height: 180px;
+      max-height: 260px;
+      overflow: auto;
+      white-space: pre-wrap;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #0d1527;
+      padding: 8px;
+    }
+    .tok-gs { color: #22d3ee; font-weight: 700; }
+    .tok-esc { color: #f97316; font-weight: 700; }
+    .tok-fkey { color: #a78bfa; font-weight: 700; }
+    .tok-key { color: #facc15; font-weight: 700; }
+    .scanner-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin: 8px 0; }
+    .scanner-control { border: 1px solid var(--line); border-radius: 8px; background: #0c1425; padding: 8px 10px; font-size: 13px; }
+    .scanner-control .state { display:inline-block; width:18px; font-weight:700; color:var(--bad); }
+    .scanner-control.detected { border-color: rgba(74, 222, 128, .65); background: rgba(20, 83, 45, .2); }
+    .scanner-control.detected .state { color:var(--good); }
+    .scanner-combo-editor { display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-top:7px; }
+    .scanner-combo-editor input { flex:1 1 130px; min-width:0; padding:6px 8px; }
+    .scanner-combo-editor button { padding:6px 9px; font-size:12px; }
+    .scanner-stream-row { min-height: 18px; padding: 0 3px; border-radius: 3px; }
+    .scanner-stream-row:nth-child(even) { background: rgba(56, 189, 248, .09); }
+    .scanner-last-key { margin: 8px 0; padding: 8px 10px; border-left: 3px solid var(--accent); background: rgba(14, 116, 144, .12); color: var(--muted); }
+    .scanner-inverted { filter: invert(1); }
+    .scanner-stream-grid { display:grid; grid-template-columns: minmax(0, 2fr) minmax(150px, 1fr) minmax(150px, 1fr); gap:8px; }
+    .scanner-stream-cell label { margin: 0 0 5px; }
+    .scanner-stream-cell .stream-view { min-height: 180px; max-height: 260px; margin:0; }
+    .scanner-images-head { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:12px; }
+    .scanner-images-head label { margin:0; }
+    .scanner-key-help { margin-top: 10px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #0c1425; }
+    .scanner-key-help summary { cursor: pointer; padding: 10px 12px; color: var(--accent); font-weight: 700; list-style: none; }
+    .scanner-key-help summary::after { content: "+"; float: right; color: var(--muted); }
+    .scanner-key-help[open] summary::after { content: "-"; }
+    .scanner-key-help-body { border-top: 1px solid var(--line); padding: 12px; animation: scanner-help-open .2s ease-out; }
+    .keyboard-code-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(76px, 1fr)); gap: 8px; margin-top: 10px; }
+    .keyboard-code { min-height: 54px; border: 1px solid #38557e; border-radius: 8px; background: linear-gradient(155deg, #172642, #0d172a); padding: 7px; text-align: center; }
+    .keyboard-code b { display:block; color:#f8fafc; font-size:13px; }
+    .keyboard-code span { display:block; color:var(--accent); font-family:Consolas,monospace; font-size:12px; margin-top:4px; }
+    @keyframes scanner-help-open { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:translateY(0); } }
+    .mode-switch { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+    .mode-btn.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+    .table-wrap { margin-top: 10px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; min-width: 720px; }
+    th, td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; font-size: 13px; }
+    th { color: var(--muted); font-weight: 600; background: #0d1527; }
+    .diff-cell { box-shadow: inset 0 0 0 2px #ef4444; border-radius: 4px; }
+    .scfg-group-title {
+      margin: 14px 0 10px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      color: var(--accent);
+    }
+    .scfg-list {
+      display: block;
+      margin-top: 10px;
+    }
+    .scfg-group-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .scfg-group-row .scfg-card {
+      width: 100%;
+      min-width: 0;
+      border-radius: 12px;
+      padding: 10px;
+      background:
+        radial-gradient(140px 80px at 85% -10%, rgba(56, 189, 248, 0.16), transparent 70%),
+        linear-gradient(165deg, #0c1a33 0%, #0b1730 100%);
+      border: 1px solid #294775;
+      box-shadow: 0 8px 22px rgba(2, 8, 22, 0.35);
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .scfg-group-row .scfg-card:hover {
+      transform: translateY(-2px);
+      border-color: #3b6ca9;
+      box-shadow: 0 14px 24px rgba(2, 8, 22, 0.45);
+    }
+    .scfg-group-row .scfg-card.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35), 0 14px 26px rgba(2, 8, 22, 0.45);
+    }
+    .scfg-thumb {
+      border-radius: 8px;
+      overflow: hidden;
+      background: #020815;
+      border: 1px solid #1f3356;
+    }
+    .scfg-thumb img {
+      width: 100%;
+      height: 124px;
+      object-fit: contain;
+      background: #000;
+      display: block;
+    }
+    .scfg-meta {
+      margin-top: 8px;
+      min-height: 34px;
+      line-height: 1.25;
+      color: #d4e5ff !important;
+      font-size: 13px !important;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+    }
+    .scfg-time {
+      margin-top: 3px;
+      color: var(--muted) !important;
+      font-size: 12px !important;
+    }
+    .scfg-actions {
+      margin-top: 10px !important;
+      gap: 6px;
+    }
+    .scfg-actions > button {
+      flex: 0 1 auto;
+      min-height: 34px;
+      padding: 6px 10px;
+      font-size: 14px;
+    }
+    .subtabs { display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; }
+    .subtab { border:1px solid var(--line); background:#0f1a30; color:var(--text); border-radius:8px; padding:6px 10px; cursor:pointer; }
+    .subtab.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+    .dropzone {
+      margin-top: 10px;
+      border: 1px dashed var(--line);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+      color: var(--muted);
+      background: rgba(13, 21, 39, 0.5);
+      transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .dropzone.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent) inset;
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--text);
+    }
+    .mobile-guest-nav {
+      display:none;
+      margin-bottom: 10px;
+      border: 1px solid #35507a;
+      border-radius: 12px;
+      padding: 10px;
+      background: linear-gradient(160deg, rgba(18, 37, 68, 0.7) 0%, rgba(18, 29, 53, 0.7) 100%);
+      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.08);
+    }
+    .mobile-guest-nav .grid { grid-template-columns: 1fr 1fr; }
+    .mobile-guest-nav select {
+      background: #0b1528;
+      border-color: #436694;
+      font-weight: 600;
+    }
+    .role-hint {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 3px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      border: 1px solid #35507a;
+      background: rgba(16, 28, 48, 0.65);
+      font-weight: 600;
+      font-size: 11px;
+      line-height: 1.1;
+    }
+    .role-hint.role-self { color: #67e8f9; border-color: #0e7490; background: rgba(8, 47, 73, 0.45); }
+    .role-hint.role-guest { color: #fca5a5; border-color: #b91c1c; background: rgba(127, 29, 29, 0.35); }
+    .ui-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 10020;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(3, 8, 20, 0.7);
+      backdrop-filter: blur(2px);
+      padding: 14px;
+    }
+    .ui-modal.show { display: flex; }
+    .ui-modal-card {
+      width: min(520px, 100%);
+      max-height: 82vh;
+      overflow: auto;
+      border: 1px solid #34507a;
+      border-radius: 12px;
+      background: linear-gradient(160deg, #121f39 0%, #101a31 100%);
+      box-shadow: 0 20px 45px rgba(2, 7, 18, 0.55);
+      padding: 14px;
+    }
+    .ui-modal-title { margin: 0 0 6px; font-size: 17px; color: #dbeafe; }
+    .ui-modal-text { margin: 0; color: var(--text); white-space: pre-wrap; }
+    .subtabs-wrap { display:flex; align-items:center; gap:8px; margin-top:-2px; }
+    .subtabs-wrap .tabs { margin-top: 0 !important; flex: 1 1 auto; }
+    #tab-help-btn { min-width: 36px; padding: 8px 10px; font-weight: 700; }
+    .ui-modal-input {
+      margin-top: 10px;
+      width: 100%;
+      background: #0d1527;
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 9px;
+    }
+    .ui-modal-actions {
+      margin-top: 12px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .server-stopped {
+      position: fixed;
+      inset: 0;
+      z-index: 10030;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(3, 8, 20, 0.86);
+      backdrop-filter: blur(3px);
+      padding: 14px;
+    }
+    .server-stopped.show { display: flex; }
+    .server-stopped-card {
+      width: min(560px, 100%);
+      border: 1px solid #456391;
+      border-radius: 12px;
+      background: linear-gradient(160deg, #121f39 0%, #101a31 100%);
+      box-shadow: 0 20px 45px rgba(2, 7, 18, 0.55);
+      padding: 16px;
+    }
+    .server-stopped-title { margin: 0 0 6px; font-size: 21px; color: #fda4af; }
+    .server-stopped-text { margin: 0; color: var(--text); white-space: pre-wrap; }
+    .server-stopped-actions { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .server-stopped.wasted {
+      background: rgba(0, 0, 0, 0.92);
+      backdrop-filter: blur(0);
+    }
+    .server-stopped.wasted .server-stopped-card {
+      width: min(900px, 100%);
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      text-align: center;
+      padding: 8px 0;
+    }
+    .server-stopped.wasted .server-stopped-title {
+      margin: 0;
+      font-size: clamp(56px, 14vw, 170px);
+      letter-spacing: 2px;
+      color: #ef4444;
+      text-shadow: 0 0 26px rgba(239, 68, 68, 0.38);
+      line-height: 0.95;
+    }
+    .server-stopped.wasted .server-stopped-text {
+      margin-top: 10px;
+      font-size: clamp(18px, 3.2vw, 34px);
+      color: #fecaca;
+      letter-spacing: 1px;
+    }
+    .server-stopped.wasted .server-stopped-actions { display: none; }
+    .preview-img {
+      display: none;
+      width: auto;
+      max-width: 100%;
+      height: 320px;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #050a15;
+    }
+    #p-preview, #pp-preview, #sw-preview {
+      width: 100%;
+      height: 460px;
+      max-height: 460px;
+    }
+    #s-preview {
+      width: 100%;
+      height: 360px;
+      max-height: 360px;
+    }
+    #s-dm-preview {
+      display: block;
+      width: 100%;
+      height: 360px;
+      max-height: 360px;
+      background: #000;
+    }
+    @media (max-width: 900px) {
+      .topline { flex-direction: column; }
+      .header-right { width: 100%; align-items: stretch; min-width: 0; }
+      .control-right { max-width: none; }
+      .countdown { text-align: left; font-size: 34px; }
+      .mobile-guest-nav .grid { grid-template-columns: 1fr; }
+      .panel { padding: 12px; border-radius: 10px; }
+      .grid { grid-template-columns: 1fr; gap: 8px; }
+      .tabs { gap: 6px; }
+      .tab { min-height: 40px; padding: 9px 12px; }
+      .row { gap: 8px; }
+      .row > button, .row > .tab {
+        flex: 1 1 calc(50% - 8px);
+        min-height: 40px;
+      }
+      .control-row { justify-content: stretch; }
+      .control-row > button, .control-row > input {
+        flex: 1 1 48%;
+        min-height: 40px;
+      }
+      input, select, textarea, button { font-size: 15px; }
+      input[type="file"] { font-size: 14px; }
+      .images { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .scanner-stream-grid { grid-template-columns: 1fr; }
+      .scanner-stream-cell .stream-view { min-height: 120px; max-height: 180px; }
+      .card { padding: 6px; }
+      .card img { height: 94px; }
+      .dropzone { padding: 10px; }
+      .table-wrap { border-radius: 10px; }
+      .preview-img { width: 100%; height: auto; max-height: 260px; }
+      #p-preview, #pp-preview, #sw-preview, #s-preview, #s-dm-preview { height: auto; max-height: 260px; }
+      body.guest-mobile .panel { padding: 10px; border-radius: 10px; }
+      body.guest-mobile .row { gap: 10px; }
+      body.guest-mobile button {
+        min-height: 42px;
+        padding: 10px 12px;
+        font-size: 15px;
+        border-radius: 10px;
+      }
+      body.guest-mobile .tab {
+        min-height: 42px;
+        padding: 10px 13px;
+        font-size: 15px;
+      }
+      body.guest-mobile input,
+      body.guest-mobile select,
+      body.guest-mobile textarea {
+        min-height: 42px;
+        font-size: 15px;
+      }
+      body.guest-mobile .images {
+        grid-template-columns: repeat(auto-fit, minmax(124px, 1fr));
+        gap: 8px;
+      }
+      .scfg-group-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .scfg-thumb img {
+        height: 108px;
+      }
+      .scfg-actions > button {
+        flex: 1 1 calc(50% - 6px);
+        min-height: 38px;
+      }
+      body.guest-mobile .card { padding: 6px; border-radius: 8px; }
+      body.guest-mobile .card img { height: 88px; border-radius: 5px; }
+      body.guest-mobile .preview-img { max-height: 230px !important; }
+    }
+    @media (max-width: 560px) {
+      .page { padding: 0 8px 18px; margin: 10px auto; }
+      .tabs { margin-bottom: 8px; }
+      .tab { width: 100%; }
+      .row > button, .row > .tab, .control-row > button, .control-row > input {
+        flex: 1 1 100%;
+      }
+      .images { grid-template-columns: 1fr 1fr; }
+      .card img { height: 86px; }
+      .scfg-group-row {
+        grid-template-columns: 1fr;
+      }
+      .preview-img { max-height: 220px !important; }
+      #p-preview, #pp-preview, #sw-preview, #s-preview, #s-dm-preview { max-height: 220px !important; }
+      .countdown { font-size: 30px; }
+    }
+    @media (max-width: 1320px) {
+      .scfg-group-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="topline">
+      <div>
+        <h1 class="rainbow-title">Jeronimo701's MultiTool Hub Engineers</h1>
+        <p id="sys-net" class="sub">Адрес сервера: ...</p>
+        <p id="sys-user-role" class="sub role-hint"></p>
+      </div>
+      <div class="header-right">
+        <div id="sys-countdown" class="countdown">--:--:--</div>
+        <div id="sys-print-cd" class="mono" style="color:var(--muted); text-align:right; display:none"></div>
+        <div class="control-bar control-right">
+          <div class="control-row">
+            <button id="sys-lan-toggle" class="btn-small btn-neutral">LAN: ВЫКЛ</button>
+            <button id="sys-com-disconnect-all" class="btn-small btn-warn">COM Disconnect</button>
+            <button id="sys-stop" class="btn-small btn-stop">ВЫХОД</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs" id="big-tabs">
+      <button class="tab top-tab active" data-big="printers">Принтеры</button>
+      <button class="tab top-tab" data-big="scanners">Сканеры</button>
+      <button class="tab top-tab" data-big="vfd">Дисплеи</button>
+      <button class="tab top-tab" data-big="kktmain">ККТ</button>
+      <button class="tab top-tab" data-big="misc">Разное</button>
+    </div>
+    <div id="guest-mobile-nav" class="mobile-guest-nav">
+      <div class="grid">
+        <div>
+          <label>Раздел</label>
+          <select id="gm-big"></select>
+        </div>
+        <div>
+          <label>Вкладка</label>
+          <select id="gm-sub"></select>
+        </div>
+      </div>
+    </div>
+    <div class="subtabs-wrap" id="subtabs-wrap">
+      <div class="tabs" id="sub-tabs" style="margin-top:-2px"></div>
+      <button id="tab-help-btn" title="Справка по текущей вкладке">?</button>
+    </div>
+
+    <section id="display" class="panel section">
+      <div class="grid">
+        <div><label>COM порт</label><select id="d-port"></select></div>
+        <div><label>Скорость (baud)</label><input id="d-baud" type="number" value="9600"></div>
+        <div><label>Биты данных</label><select id="d-db"><option>8</option><option>7</option><option>6</option><option>5</option></select></div>
+        <div><label>Четность</label><select id="d-parity"><option>N</option><option>E</option><option>O</option><option>M</option><option>S</option></select></div>
+        <div><label>Стоп-биты</label><select id="d-stop"><option>1</option><option>1.5</option><option>2</option></select></div>
+        <div><label>Кодировка</label><select id="d-enc"><option>cp866</option><option>windows-1251</option><option>kz1048</option><option>utf-8</option></select></div>
+      </div>
+      <div class="row">
+        <button id="d-refresh">Обновить порты</button>
+        <button id="d-connect">Подключить</button>
+        <button id="d-disconnect">Отключить</button>
+      </div>
+      <div class="mono" style="color:var(--muted); margin-top:4px">COM-порт будет автоматически отключен через 10 секунд после ухода с этой вкладки.</div>
+      <div style="margin-top:10px">
+        <div style="margin-bottom:8px"><label>Строка 1</label><input id="d-line1" maxlength="20" value="       Made by"></div>
+        <div><label>Строка 2</label><input id="d-line2" maxlength="20" value="     Jeronimo701"></div>
+      </div>
+      <div class="row">
+        <button id="d-send">Отправить</button>
+        <button id="d-clear">Очистить</button>
+        <button id="d-scroll-c">Прокрутка кириллицы</button>
+        <button id="d-scroll-k">Прокрутка казахского алфавита</button>
+        <button id="d-scroll-stop">Остановить прокрутку</button>
+      </div>
+      <div id="d-status" class="status mono"></div>
+    </section>
+
+    <section id="display-info" class="panel section">
+      <div class="row">
+        <button id="di-refresh">Обновить информацию</button>
+      </div>
+      <div class="info-card">
+        <b>Система</b>
+        <div id="di-os" class="mono" style="margin-top:6px"></div>
+      </div>
+      <div class="info-card" style="margin-top:10px">
+        <b>Видеокарты и драйверы</b>
+        <div id="di-gpu" class="mono" style="margin-top:6px"></div>
+      </div>
+      <div class="info-card" style="margin-top:10px">
+        <b>Мониторы и тип подключения</b>
+        <div id="di-monitors" class="mono" style="margin-top:6px"></div>
+      </div>
+      <div class="info-card" style="margin-top:10px">
+        <b>Доступные режимы/разрешения</b>
+        <div id="di-modes" class="mono" style="margin-top:6px"></div>
+      </div>
+      <div id="di-status" class="status mono"></div>
+    </section>
+
+    <section id="display-test" class="panel section">
+      <div class="grid">
+        <div><label>Паттерн</label><select id="dt-pattern"></select></div>
+        <div><label>Авто-переключение (сек)</label><input id="dt-interval" type="number" min="1" max="30" value="3"></div>
+      </div>
+      <div class="row">
+        <button id="dt-prev">Предыдущий</button>
+        <button id="dt-next">Следующий</button>
+        <button id="dt-auto">Авто: ВЫКЛ</button>
+        <button id="dt-full">Во весь экран</button>
+      </div>
+      <div class="card" style="margin-top:8px; background:#000">
+        <canvas id="dt-canvas" style="display:block; width:100%; height:420px; background:#000; border-radius:8px"></canvas>
+      </div>
+      <div id="dt-status" class="status mono"></div>
+    </section>
+
+    <section id="printer" class="panel section active">
+      <div id="p-images-block">
+      <div class="grid">
+        <div><label>Принтер</label><select id="p-printer"></select></div>
+        <div><label>Копии</label><input id="p-copies" type="number" value="1"></div>
+        <div><label>Ширина этикетки (мм)</label><input id="p-w" type="number" value="60"></div>
+        <div><label>Высота этикетки (мм)</label><input id="p-h" type="number" value="40"></div>
+      </div>
+      <div class="row">
+        <div>
+          <label>Дизеринг</label>
+          <button id="p-dither-toggle" type="button">ВЫКЛ</button>
+        </div>
+        <div style="min-width:320px; flex:1">
+          <label>Сила дизеринга <span id="p-dither-value">1.00</span></label>
+          <input id="p-dither-level" type="range" min="0" max="2" step="0.05" value="1">
+        </div>
+      </div>
+      <div class="row">
+        <input type="file" id="p-file" accept=".png,.jpg,.jpeg,.bmp">
+        <button id="p-upload">Загрузить изображение</button>
+        <button id="p-print-current">Печать текущего</button>
+        <button id="p-print-all">Печать всех</button>
+        <button id="p-refresh-images">Обновить принтеры/изображения</button>
+      </div>
+      <div id="p-dirs" class="mono" style="color:var(--muted); margin-top:6px"></div>
+      <div id="p-selected" class="mono" style="color:var(--accent); margin-top:6px"></div>
+      <div class="card" style="margin-top:8px">
+        <img id="p-preview" class="preview-img" src="">
+        <div id="p-preview-meta" class="mono" style="color:var(--muted)"></div>
+      </div>
+      <div id="p-images" class="images"></div>
+      </div>
+      <div id="p-text-block" style="display:none">
+      <div class="grid">
+        <div><label>Принтер</label><select id="p-text-printer"></select></div>
+        <div><label>Кодировка</label><select id="p-text-enc"><option>utf-8</option><option>866</option><option>1251</option><option>cp1251</option><option>koi8-r</option></select></div>
+        <div><label>Отступ слева (мм)</label><input id="p-lm" type="number" value="3"></div>
+        <div><label>Отступ сверху (мм)</label><input id="p-tm" type="number" value="1"></div>
+        <div><label>Межстрочный интервал (мм)</label><input id="p-ls" type="number" value="1"></div>
+        <div><label>Размер шрифта</label><input id="p-fs" type="number" value="30"></div>
+      </div>
+      <label style="margin-top:8px">Текст для печати</label>
+      <textarea id="p-text"></textarea>
+      <div class="row">
+        <button id="p-test-enc">Тест всех кодировок</button>
+        <button id="p-compare-enc">Сравнение кодировок (1 стр.)</button>
+        <button id="p-print-text">Печать текста</button>
+        <button id="p-refresh">Обновить принтеры/изображения</button>
+      </div>
+      </div>
+      <div id="p-pdf-block" style="display:none">
+      <div class="grid">
+        <div><label>Принтер</label><select id="pp-printer"></select></div>
+        <div><label>PDF файл</label><select id="pp-file"></select></div>
+        <div><label>Страница</label><input id="pp-page" type="number" value="1" min="1"></div>
+        <div><label>Копии</label><input id="pp-copies" type="number" value="1" min="1"></div>
+        <div><label>Ширина этикетки (мм)</label><input id="pp-w" type="number" value="60"></div>
+        <div><label>Высота этикетки (мм)</label><input id="pp-h" type="number" value="40"></div>
+      </div>
+      <div class="row">
+        <label style="display:flex;align-items:center;gap:8px;color:var(--text)">
+          <input id="pp-invert" type="checkbox" style="width:auto"> Инверсия (чёрное/белое)
+        </label>
+        <label style="display:flex;align-items:center;gap:8px;color:var(--text)">
+          <input id="pp-dither" type="checkbox" style="width:auto"> Дизеринг
+        </label>
+        <div style="min-width:260px; flex:1">
+          <label>Сила дизеринга <span id="pp-dither-value">1.00</span></label>
+          <input id="pp-dither-level" type="range" min="0" max="2" step="0.05" value="1">
+        </div>
+        <div style="min-width:260px; flex:1">
+          <label>Размер печати (%) <span id="pp-scale-value">100</span></label>
+          <input id="pp-scale" type="range" min="20" max="200" step="1" value="100">
+        </div>
+      </div>
+      <div class="row">
+        <input type="file" id="pp-upload-file" accept=".pdf">
+        <button id="pp-upload">Загрузить PDF</button>
+        <button id="pp-refresh">Обновить PDF</button>
+        <button id="pp-clear-files">Очистить папку PDF</button>
+        <button id="pp-print-page">Печать теста (1 стр.)</button>
+        <button id="pp-print-all">Печать документа</button>
+      </div>
+      <div id="pp-dropzone" class="dropzone">
+        Перетащи PDF сюда для загрузки
+      </div>
+      <div class="grid">
+        <div><label>С какой страницы (0 = с первой)</label><input id="pp-from" type="number" value="0" min="0"></div>
+        <div><label>По какую страницу (0 = до конца)</label><input id="pp-to" type="number" value="0" min="0"></div>
+      </div>
+      <div class="mono" id="pp-meta" style="color:var(--muted); margin-top:6px"></div>
+      <div class="card" style="margin-top:8px">
+        <img id="pp-preview" class="preview-img" src="">
+        <div id="pp-preview-meta" class="mono" style="color:var(--muted)"></div>
+      </div>
+      </div>
+      <div id="p-status" class="status mono"></div>
+    </section>
+
+    <section id="scanner" class="panel section">
+      <div class="tabs" style="margin-bottom:8px">
+        <button id="s-tab-vcom" class="tab active" type="button">VCOM</button>
+        <button id="s-tab-hid" class="tab" type="button">HID Keyboard</button>
+      </div>
+      <div id="s-vcom-block">
+        <div class="grid">
+          <div><label>COM порт</label><select id="s-port"></select></div>
+          <div><label>Скорость (baud)</label><select id="s-baud"><option>9600</option><option>19200</option><option>38400</option><option>57600</option><option>115200</option></select></div>
+          <div><label>Биты данных</label><select id="s-db"><option>8</option><option>7</option><option>6</option><option>5</option></select></div>
+          <div><label>Четность</label><select id="s-parity"><option value="N">Нет</option><option value="E">Even</option><option value="O">Odd</option></select></div>
+          <div><label>Стоп-биты</label><select id="s-stop"><option>1</option><option>1.5</option><option>2</option></select></div>
+        </div>
+        <div class="row">
+          <button id="s-refresh">Обновить порты</button>
+          <button id="s-connect">Подключить</button>
+          <button id="s-disconnect">Отключить</button>
+        </div>
+        <div class="mono" style="color:var(--muted); margin-top:4px">COM-порт будет автоматически отключен через 10 секунд после ухода с вкладки VCOM.</div>
+      </div>
+      <div id="s-hid-block" style="display:none">
+        <div class="info-card">
+          <b>Режим HID Keyboard</b><br>
+          Сканер работает как клавиатура. Фокус оставь на странице, нажатия и спецклавиши будут перехвачены в поток ниже.
+        </div>
+      </div>
+      <div class="row">
+        <button id="s-clear">Очистить ввод</button>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <label style="display:flex; align-items:center; gap:7px; margin:0"><input id="s-auto-clear" type="checkbox" style="width:auto"> Автоочистка перед следующим вводом после простоя</label>
+        <label style="display:flex; align-items:center; gap:7px; margin:0">Секунд <input id="s-auto-clear-seconds" type="number" min="1" max="3600" value="10" style="width:90px"></label>
+      </div>
+      <div class="mono" style="color:var(--muted); margin-top:4px">
+        Вкладка VCOM: чтение через COM. Вкладка HID Keyboard: перехват сканера-клавиатуры в браузере.
+      </div>
+      <div class="scanner-stream-grid" style="margin-top:8px">
+        <div class="scanner-stream-cell"><label>Поток данных сканера</label><div id="s-stream" class="mono stream-view" tabindex="0"></div></div>
+        <div class="scanner-stream-cell"><label>Код (dec)</label><div id="s-stream-dec" class="mono stream-view" tabindex="0"></div></div>
+        <div class="scanner-stream-cell"><label>HEX</label><div id="s-stream-hex" class="mono stream-view" tabindex="0"></div></div>
+      </div>
+      <label style="margin-top:8px">Управляющие символы</label>
+      <div class="scanner-controls" id="s-controls">
+        <div id="s-ctrl-gs" class="scanner-control"><span class="state">✕</span> GS: <b>[GS]</b> / <b>0x1D</b></div>
+        <div id="s-ctrl-f8" class="scanner-control"><span class="state">✕</span> GS через клавишу: <b>F8</b> <span class="mono">(119 / 0x77)</span></div>
+        <div id="s-ctrl-custom" class="scanner-control"><span class="state">✕</span> GS через свою комбинацию
+          <div class="scanner-combo-editor"><input id="s-gs-combo" value="Ctrl + ]" aria-label="Комбинация для GS"><button id="s-gs-combo-capture" type="button">Записать нажатие</button></div>
+        </div>
+        <div id="s-ctrl-cr" class="scanner-control"><span class="state">✕</span> Перевод каретки: <b>[CR]</b> / <b>[ENTER]</b> <span class="mono">(13 / 0x0D)</span></div>
+        <div id="s-ctrl-custom-cr" class="scanner-control"><span class="state">✕</span> Перевод каретки: своя клавиша/комбинация
+          <div class="scanner-combo-editor"><input id="s-cr-combo" value="Numpad Enter" aria-label="Комбинация для перевода каретки"><button id="s-cr-combo-capture" type="button">Записать нажатие</button></div>
+        </div>
+      </div>
+      <details class="scanner-key-help" id="s-dm-details">
+        <summary>Генератор DataMatrix для проверки сканера</summary>
+        <div class="scanner-key-help-body">
+      <div class="card" style="margin-top:0">
+        <label>Содержимое DataMatrix <span class="mono" style="color:var(--muted)">маркер [GS] будет закодирован как 0x1D</span></label>
+        <textarea id="s-dm-text" style="min-height:62px">123[GS]123</textarea>
+        <div class="row" style="margin-top:8px">
+          <button id="s-dm-insert-gs" type="button">Вставить GS</button>
+          <label style="display:flex;align-items:center;gap:6px;margin:0"><input id="s-dm-invert" type="checkbox" style="width:auto"> Инверсия</label>
+          <label style="display:flex;align-items:center;gap:6px;margin:0">Стиль <select id="s-dm-style" style="width:auto"><option value="square">Квадраты</option><option value="dots">Точки</option></select></label>
+        </div>
+        <div id="s-dm-dot-controls" class="row" style="margin-top:8px;display:none">
+          <label style="flex:1;min-width:220px">Размер точек <span id="s-dm-dot-scale-value">0.75</span>
+            <input id="s-dm-dot-scale" type="range" min="0.2" max="1" step="0.05" value="0.75">
+          </label>
+        </div>
+        <div class="card" style="margin-top:8px;background:#000"><img id="s-dm-preview" class="preview-img" src="" alt="DataMatrix для сканирования"></div>
+        <div id="s-dm-status" class="status mono"></div>
+      </div>
+        </div>
+      </details>
+      <div id="s-status" class="status mono"></div>
+      <hr style="border-color:var(--line); margin:12px 0">
+      <div class="scanner-images-head">
+        <label>Тестовые изображения сканера</label>
+        <button id="s-invert-images" type="button">Инверсия: ВЫКЛ</button>
+      </div>
+      <div class="card" style="margin-top:8px">
+        <img id="s-preview" class="preview-img" src="">
+        <div id="s-preview-name" class="mono"></div>
+      </div>
+      <div id="s-images" class="images"></div>
+    </section>
+
+    <section id="scanner-config" class="panel section">
+      <div id="scfg-upload-controls">
+        <div class="grid">
+          <div><label>Сканер (из сохраненных)</label><select id="scfg-model-select"></select></div>
+          <div><label>Или новая модель</label><input id="scfg-model-new" placeholder="Например: Zebra DS2208"></div>
+          <div><label>Описание настройки</label><input id="scfg-desc" placeholder="Короткое описание"></div>
+        </div>
+      <div class="row">
+        <input id="scfg-file" type="file" accept=".png,.jpg,.jpeg,.bmp,.gif,.webp">
+        <button id="scfg-upload">Загрузить код настройки</button>
+        <button id="scfg-paste">Вставить из буфера</button>
+      </div>
+      <div id="scfg-dropzone" class="dropzone" tabindex="0">Перетащи изображение сюда или вставь из буфера (Ctrl+V)</div>
+      </div>
+      <label style="margin-top:10px">Сохранённые коды настроек</label>
+      <div id="scfg-list" class="scfg-list"></div>
+      <div id="scfg-status" class="status mono"></div>
+    </section>
+
+    <section id="seawar" class="panel section">
+      <div class="grid">
+        <div><label>Принтер</label><select id="sw-printer"></select></div>
+        <div><label>Ширина этикетки (мм)</label><input id="sw-w" type="number" value="60"></div>
+        <div><label>Высота этикетки (мм)</label><input id="sw-h" type="number" value="30"></div>
+        <div><label>Размер поля</label><select id="sw-grid"><option>10</option><option>9</option><option>8</option><option>7</option><option>6</option></select></div>
+        <div>
+          <label>Отображение кораблей</label>
+          <button id="sw-mode-toggle" type="button">Жирная рамка</button>
+        </div>
+      </div>
+      <div class="row">
+        <label style="display:flex;align-items:center;gap:8px;color:var(--text)">
+          <input id="sw-check" type="checkbox" style="width:auto"> Чековая лента (78x78 мм)
+        </label>
+        <button id="sw-refresh">Обновить принтеры</button>
+        <button id="sw-generate">Сгенерировать корабли</button>
+        <button id="sw-toggle-ships">Показать корабли</button>
+        <button id="sw-print">Печать (2 листа)</button>
+      </div>
+      <div class="card" style="margin-top:8px">
+        <img id="sw-preview" class="preview-img" src="">
+        <div id="sw-preview-meta" class="mono"></div>
+      </div>
+      <div id="sw-status" class="status mono"></div>
+    </section>
+
+    <section id="kkt" class="panel section">
+      <div class="grid">
+        <div><label>CSV файл</label><select id="k-file"></select></div>
+        <div>
+          <label>Загрузить CSV</label>
+          <div class="row" style="margin-top:0">
+            <input id="k-upload-file" type="file" accept=".csv">
+            <button id="k-upload-btn">Загрузить</button>
+          </div>
+        </div>
+        <div>
+          <label>Поиск по всем таблицам</label>
+          <input id="k-search" placeholder="Поиск...">
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <label style="display:flex;align-items:center;gap:8px;color:var(--text); margin:0">
+            <input id="k-diff" type="checkbox" style="width:auto"> Показывать отличия от base.csv
+          </label>
+        </div>
+      </div>
+      <div class="row">
+        <button id="k-load">Открыть CSV</button>
+        <button id="k-refresh">Обновить список</button>
+        <button id="k-clear">Очистить папку CSV</button>
+      </div>
+      <div id="k-dropzone" class="dropzone">Перетащи CSV сюда для загрузки и открытия</div>
+      <div id="k-status" class="status mono"></div>
+      <div id="k-meta" class="mono" style="color:var(--muted); margin-top:6px"></div>
+      <div id="k-tabs" class="subtabs"></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr id="k-head"></tr></thead>
+          <tbody id="k-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="autosleep" class="panel section">
+      <div class="grid">
+        <div><label>Текущее время</label><input id="a-now" readonly></div>
+        <div><label>Выключить через: часы</label><input id="a-hours" type="number" value="1" min="0"></div>
+        <div><label>Выключить через: минуты</label><input id="a-minutes" type="number" value="0" min="0" max="59"></div>
+        <div><label>Выключить в: часы</label><input id="a-hour" type="number" value="23" min="0" max="23"></div>
+        <div><label>Выключить в: минуты</label><input id="a-minute" type="number" value="0" min="0" max="59"></div>
+      </div>
+      <div class="row">
+        <button id="a-set-timer">Установить таймер</button>
+        <button id="a-set-time">Установить время</button>
+        <button id="a-cancel">Отменить выключение</button>
+      </div>
+      <div class="row">
+        <button class="a-preset" data-h="2" data-m="0">2ч 00м</button>
+        <button class="a-preset" data-h="4" data-m="0">4ч 00м</button>
+        <button class="a-preset" data-h="6" data-m="0">6ч 00м</button>
+        <button class="a-preset" data-h="8" data-m="0">8ч 00м</button>
+      </div>
+      <div id="a-status" class="status mono"></div>
+    </section>
+
+    <section id="warranty" class="panel section">
+      <div class="grid">
+        <div>
+          <label>Тип</label>
+          <select id="w-kind">
+            <option value="all">Все</option>
+            <option value="equipment">Оборудование</option>
+            <option value="zip">ЗИП</option>
+          </select>
+        </div>
+        <div><label>Группа</label><select id="w-group"></select></div>
+        <div><label>Позиция</label><select id="w-item"></select></div>
+        <div><label>Гарантия (мес)</label><input id="w-months" type="number" min="0" max="120" value="12"></div>
+        <div><label>Месяц покупки</label><select id="w-pm"></select></div>
+        <div><label>Год покупки</label><select id="w-py"></select></div>
+      </div>
+      <div class="row">
+        <button id="w-check">Проверить гарантию</button>
+        <button id="w-refresh">Обновить</button>
+        <label style="display:flex;align-items:center;gap:8px;color:var(--text)">
+          <input id="w-transit" type="checkbox" style="width:auto"> Учесть дорогу (+1 месяц)
+        </label>
+      </div>
+      <div id="w-result" class="status mono"></div>
+
+      <hr style="border-color:var(--line); margin:14px 0">
+      <label>Добавить / обновить позицию</label>
+      <div class="grid" style="margin-top:8px">
+        <div>
+          <label>Тип позиции</label>
+          <select id="w-new-kind">
+            <option value="equipment">Оборудование</option>
+            <option value="zip">ЗИП</option>
+          </select>
+        </div>
+        <div><label>Группа</label><input id="w-new-group" placeholder="Например: Принтеры"></div>
+        <div><label>Название</label><input id="w-new-name" placeholder="Например: POScenter RP-100"></div>
+        <div><label>Срок (мес)</label><input id="w-new-months" type="number" min="0" max="120" value="12"></div>
+        <div><label>Примечание</label><input id="w-new-notes" placeholder="Опционально"></div>
+      </div>
+      <div class="row">
+        <button id="w-save">Сохранить позицию</button>
+      </div>
+
+      <div class="row" style="margin-top:8px">
+        <input id="w-search" placeholder="Поиск по группе/названию/примечанию">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Тип</th>
+              <th>Группа</th>
+              <th>Позиция</th>
+              <th>Гарантия</th>
+              <th>Примечание</th>
+              <th>Действие</th>
+            </tr>
+          </thead>
+          <tbody id="w-table"></tbody>
+        </table>
+      </div>
+      <div class="row" style="justify-content:space-between; align-items:center">
+        <div class="mono" id="w-page-info"></div>
+        <div class="row" style="margin-top:0">
+          <button id="w-page-prev">Назад</button>
+          <button id="w-page-next">Вперёд</button>
+        </div>
+      </div>
+      <div id="w-status" class="status mono"></div>
+    </section>
+
+  </div>
+  <div id="scfg-fs-overlay" style="display:none; position:fixed; inset:0; z-index:9999; background:#000; align-items:center; justify-content:center;">
+    <img id="scfg-fs-img" src="" style="max-width:100vw; max-height:100vh; object-fit:contain; background:#000">
+  </div>
+  <div id="ui-modal" class="ui-modal" aria-hidden="true">
+    <div class="ui-modal-card" role="dialog" aria-modal="true" aria-labelledby="ui-modal-title">
+      <h3 id="ui-modal-title" class="ui-modal-title">Подтверждение</h3>
+      <p id="ui-modal-text" class="ui-modal-text"></p>
+      <input id="ui-modal-input" class="ui-modal-input" type="text" style="display:none">
+      <div class="ui-modal-actions">
+        <button id="ui-modal-cancel" type="button">Отмена</button>
+        <button id="ui-modal-ok" type="button" style="border-color:var(--accent)">OK</button>
+      </div>
+    </div>
+  </div>
+  <div id="server-stopped" class="server-stopped" aria-hidden="true">
+    <div class="server-stopped-card" role="dialog" aria-modal="true" aria-labelledby="server-stopped-title">
+      <h3 id="server-stopped-title" class="server-stopped-title">Сервер остановлен</h3>
+      <p id="server-stopped-text" class="server-stopped-text">Приложение завершено. Запустите MultiToolHub снова и обновите страницу.</p>
+      <div class="server-stopped-actions">
+        <button id="server-stopped-reload" type="button" style="border-color:var(--accent)">Обновить страницу</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    let selectedImage = null;
+    let printerDitherEnabled = false;
+    let scannerMode = "com";
+    const scannerPressed = new Set();
+    let scannerPreviewInverted = false;
+    let scannerControls = { gs: false, f8: false, customGs: false, cr: false, customCr: false };
+    let scannerScrollSyncing = false;
+    let scannerComboRecording = null;
+    let scannerAltNumpadBuffer = "";
+    let scannerStreamGeneration = null;
+    const SCANNER_SCROLL_PAUSE_MS = 10000;
+    const COM_AUTO_DISCONNECT_SECONDS = 10;
+    let scannerScrollPauseUntil = 0;
+    let scannerCfgState = { items: [], models: [], selected: null };
+    let comAutoTimers = { display: null, scanner: null };
+    let displayDiag = { patterns: [], idx: 0, autoTimer: null };
+    let seaWarShowShips = false;
+    let seaWarMode = "outline";
+    let warrantyState = { catalog: [], groups: [], items: [], page: 1, pages: 1, total: 0, perPage: 10 };
+    let sysExternalAccess = false;
+    let kktState = { files: [], parsed: null, selected: "info" };
+    let scannerUiTab = "vcom";
+    let serverHealthFailCount = 0;
+    let serverStoppedShown = false;
+    let shutdownRemainingSeconds = 0;
+    let selectedPdfFile = "";
+    let selectedPdfPages = 0;
+    let accessState = {
+      is_local_client: false,
+      is_guest: true,
+      restricted_remote: true,
+      can_system_control: false,
+      can_autosleep: false,
+      print_cooldown_seconds: 0,
+      print_cooldown_limit_seconds: 60,
+    };
+    let remotePrintCooldownSeconds = 0;
+    const BASE_TAB_GROUPS = {
+      printers: [
+        { id: "printer_images", label: "Печать изображений", section: "printer" },
+        { id: "printer_text", label: "Печать текста", section: "printer" },
+        { id: "printer_pdf", label: "PDF печать", section: "printer" },
+        { id: "seawar", label: "Морской Бой", section: "seawar" },
+      ],
+      scanners: [
+        { id: "scanner", label: "Тест сканера", section: "scanner" },
+        { id: "scanner_config", label: "Коды настроек", section: "scanner-config" },
+      ],
+      vfd: [
+        { id: "display", label: "VFD дисплей", section: "display" },
+        { id: "display_info", label: "Инфо о дисплее", section: "display-info" },
+        { id: "display_test", label: "Проверка дисплеев", section: "display-test" },
+      ],
+      kktmain: [{ id: "kkt", label: "Проверка таблиц ККТ", section: "kkt" }],
+      misc: [
+        { id: "warranty", label: "Гарантия", section: "warranty" },
+        { id: "autosleep", label: "Автовыключение", section: "autosleep" },
+      ],
+    };
+    const TAB_GROUPS = JSON.parse(JSON.stringify(BASE_TAB_GROUPS));
+    const SUBTAB_HELP_SUMMARY = {
+      printer_images: "Печать выбранного изображения на выбранный принтер.",
+      printer_text: "Печать текста с настройками шрифта, выравнивания и эффектов.",
+      printer_pdf: "Печать PDF с выбором файла, страниц и режима растрирования.",
+      seawar: "Печать игрового поля/элементов «Морской бой».",
+      scanner: "Проверка сканера: COM/клавиатурный режим, поток и тесты.",
+      scanner_config: "Справка и генерация/загрузка кодов настройки сканера.",
+      display: "Управление VFD-дисплеем: подключение и отправка строк/прокрутки.",
+      display_info: "Сбор информации по системе/мониторам/GPU для диагностики.",
+      display_test: "Тест полноэкранного вывода и проверка режимов дисплея.",
+      kkt: "Проверка таблиц ККТ из CSV и просмотр расхождений.",
+      warranty: "Учет и поиск гарантийных записей.",
+      autosleep: "Настройка и управление автовыключением.",
+    };
+    const BUTTON_HELP_BY_ID = {
+      "sys-lan-toggle": "Включает/выключает LAN-доступ к серверу (с перезапуском).",
+      "sys-com-disconnect-all": "Принудительно отключает все COM-подключения.",
+      "sys-stop": "Останавливает сервер и приложение.",
+
+    };
+    function smartButtonHelpText(btn) {
+      const id = String(btn.id || "").trim();
+      if (id && BUTTON_HELP_BY_ID[id]) return BUTTON_HELP_BY_ID[id];
+      const txt = String(btn.textContent || "").replace(/\s+/g, " ").trim();
+      const lower = txt.toLowerCase();
+      if (!txt) return "Выполняет действие этой кнопки.";
+      if (lower.includes("обнов")) return "Обновляет данные текущего блока.";
+      if (lower.includes("подключ")) return "Подключает устройство или сервис.";
+      if (lower.includes("отключ")) return "Отключает устройство или сервис.";
+      if (lower.includes("загруз")) return "Загружает файл/данные для текущего блока.";
+      if (lower.includes("скач")) return "Скачивает выбранные данные.";
+      if (lower.includes("сохран")) return "Сохраняет текущие настройки.";
+      if (lower.includes("удал")) return "Удаляет выбранный объект.";
+      if (lower.includes("войти")) return "Выполняет вход и открывает доступ к функциям.";
+      if (lower.includes("выйти")) return "Завершает сессию и закрывает доступ.";
+      if (lower.includes("статус")) return "Показывает актуальный статус блока.";
+      return `Выполняет действие «${txt}».`;
+    }
+    function isVisibleUi(el) {
+      if (!el) return false;
+      const st = window.getComputedStyle(el);
+      return st.display !== "none" && st.visibility !== "hidden";
+    }
+    async function showCurrentTabHelp() {
+      const group = TAB_GROUPS[currentBigTab] || [];
+      const current = group.find(x => x.id === currentSubTab) || group[0] || null;
+      const sectionId = String((current || {}).section || "");
+      const sectionEl = sectionId ? $(sectionId) : null;
+      const title = current ? `${current.label} — справка` : "Справка";
+      const summary = SUBTAB_HELP_SUMMARY[currentSubTab] || "Краткая справка по действиям текущей вкладки.";
+      const lines = [summary, "", "Кнопки и действия:"];
+      const seen = new Set();
+      const buttons = Array.from((sectionEl || document).querySelectorAll("button[id]"));
+      let count = 0;
+      for (const btn of buttons) {
+        if (!isVisibleUi(btn)) continue;
+        const id = String(btn.id || "").trim();
+        if (!id || id === "tab-help-btn" || seen.has(id)) continue;
+        seen.add(id);
+        const caption = String(btn.textContent || "").replace(/\s+/g, " ").trim() || id;
+        lines.push(`• ${caption}: ${smartButtonHelpText(btn)}`);
+        count += 1;
+      }
+      if (!count) lines.push("• В этой вкладке сейчас нет видимых кнопок.");
+      await uiAlert(lines.join("\n"), title);
+    }
+
+    async function req(url, method = "GET", body = null, form = null) {
+      const init = { method };
+      if (form) init.body = form;
+      if (body) {
+        init.headers = { "Content-Type": "application/json" };
+        init.body = JSON.stringify(body);
+      }
+      const r = await fetch(url, init);
+      return await r.json();
+    }
+    function setStatus(id, ok, text) {
+      const el = $(id);
+      el.className = "status mono " + (ok ? "ok" : "err");
+      el.textContent = text;
+    }
+    function showServerStoppedOverlay(message, mode = "normal") {
+      const wrap = $("server-stopped");
+      const title = $("server-stopped-title");
+      const text = $("server-stopped-text");
+      if (!wrap || !text || !title) return;
+      const wasted = String(mode || "").toLowerCase() === "wasted";
+      wrap.classList.toggle("wasted", wasted);
+      if (wasted) {
+        title.textContent = "WASTED";
+        text.textContent = String(message || "ПОТРАЧЕНО");
+      } else {
+        title.textContent = "Сервер остановлен";
+        if (message) text.textContent = String(message);
+      }
+      wrap.classList.add("show");
+      wrap.setAttribute("aria-hidden", "false");
+      serverStoppedShown = true;
+    }
+    function hideServerStoppedOverlay() {
+      const wrap = $("server-stopped");
+      if (!wrap) return;
+      wrap.classList.remove("show");
+      wrap.classList.remove("wasted");
+      wrap.setAttribute("aria-hidden", "true");
+      serverStoppedShown = false;
+    }
+    async function checkServerHealthUi() {
+      try {
+        const r = await fetch(`/api/health?ts=${Date.now()}`, { cache: "no-store" });
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        serverHealthFailCount = 0;
+        if (serverStoppedShown) hideServerStoppedOverlay();
+      } catch (_e) {
+        serverHealthFailCount += 1;
+        if (serverHealthFailCount >= 4) {
+          const expected = localStorage.getItem("mth_shutdown_expected") === "1";
+          if (expected) {
+            localStorage.removeItem("mth_shutdown_expected");
+            showServerStoppedOverlay("ПОТРАЧЕНО", "wasted");
+          } else {
+            const useWasted = Boolean(accessState.is_local_client);
+            if (useWasted) showServerStoppedOverlay("ПОТРАЧЕНО", "wasted");
+            else showServerStoppedOverlay("Нет соединения с сервером MultiToolHub. Возможно, он остановлен.");
+          }
+        }
+      }
+    }
+    function uiModalOpen(opts = {}) {
+      const modal = $("ui-modal");
+      const titleEl = $("ui-modal-title");
+      const textEl = $("ui-modal-text");
+      const inputEl = $("ui-modal-input");
+      const okBtn = $("ui-modal-ok");
+      const cancelBtn = $("ui-modal-cancel");
+      titleEl.textContent = opts.title || "Сообщение";
+      textEl.textContent = opts.text || "";
+      const kind = opts.kind || "alert";
+      inputEl.style.display = kind === "prompt" ? "block" : "none";
+      inputEl.value = opts.value || "";
+      okBtn.textContent = opts.okText || "OK";
+      cancelBtn.textContent = opts.cancelText || "Отмена";
+      cancelBtn.style.display = kind === "alert" ? "none" : "";
+      modal.classList.add("show");
+      modal.setAttribute("aria-hidden", "false");
+      return { modal, inputEl, okBtn, cancelBtn, kind };
+    }
+    function uiModalClose() {
+      const modal = $("ui-modal");
+      modal.classList.remove("show");
+      modal.setAttribute("aria-hidden", "true");
+    }
+    function uiConfirm(text, title = "Подтверждение") {
+      return new Promise((resolve) => {
+        const { modal, okBtn, cancelBtn } = uiModalOpen({ kind: "confirm", title, text, okText: "Да", cancelText: "Отмена" });
+        const cleanup = () => {
+          okBtn.onclick = null;
+          cancelBtn.onclick = null;
+          modal.onclick = null;
+          window.removeEventListener("keydown", onKey, true);
+          uiModalClose();
+        };
+        const onKey = (e) => {
+          if (e.key === "Escape") { e.preventDefault(); cleanup(); resolve(false); }
+          if (e.key === "Enter") { e.preventDefault(); cleanup(); resolve(true); }
+        };
+        okBtn.onclick = () => { cleanup(); resolve(true); };
+        cancelBtn.onclick = () => { cleanup(); resolve(false); };
+        modal.onclick = (e) => { if (e.target === modal) { cleanup(); resolve(false); } };
+        window.addEventListener("keydown", onKey, true);
+        okBtn.focus();
+      });
+    }
+    function uiAlert(text, title = "Сообщение") {
+      return new Promise((resolve) => {
+        const { modal, okBtn } = uiModalOpen({ kind: "alert", title, text, okText: "OK" });
+        const cleanup = () => {
+          okBtn.onclick = null;
+          modal.onclick = null;
+          window.removeEventListener("keydown", onKey, true);
+          uiModalClose();
+        };
+        const onKey = (e) => {
+          if (e.key === "Escape" || e.key === "Enter") { e.preventDefault(); cleanup(); resolve(); }
+        };
+        okBtn.onclick = () => { cleanup(); resolve(); };
+        modal.onclick = (e) => { if (e.target === modal) { cleanup(); resolve(); } };
+        window.addEventListener("keydown", onKey, true);
+        okBtn.focus();
+      });
+    }
+    function uiPrompt(text, value = "", title = "Введите значение") {
+      return new Promise((resolve) => {
+        const { modal, inputEl, okBtn, cancelBtn } = uiModalOpen({ kind: "prompt", title, text, value, okText: "Сохранить", cancelText: "Отмена" });
+        const cleanup = () => {
+          okBtn.onclick = null;
+          cancelBtn.onclick = null;
+          modal.onclick = null;
+          window.removeEventListener("keydown", onKey, true);
+          uiModalClose();
+        };
+        const submit = () => {
+          const val = String(inputEl.value || "").trim();
+          cleanup();
+          resolve(val);
+        };
+        const onKey = (e) => {
+          if (e.key === "Escape") { e.preventDefault(); cleanup(); resolve(null); }
+          if (e.key === "Enter") { e.preventDefault(); submit(); }
+        };
+        okBtn.onclick = submit;
+        cancelBtn.onclick = () => { cleanup(); resolve(null); };
+        modal.onclick = (e) => { if (e.target === modal) { cleanup(); resolve(null); } };
+        window.addEventListener("keydown", onKey, true);
+        inputEl.focus();
+        inputEl.select();
+      });
+    }
+    function scheduleRandomButtonShine(id) {
+      const el = $(id);
+      if (!el) return;
+      const run = () => {
+        const delay = 10000 + Math.floor(Math.random() * 20001); // 10..30 sec
+        setTimeout(() => {
+          el.classList.remove("btn-random-shine");
+          void el.offsetWidth;
+          el.classList.add("btn-random-shine");
+          run();
+        }, delay);
+      };
+      run();
+    }
+    function renderLanToggle() {
+      const btn = $("sys-lan-toggle");
+      if (!btn) return;
+      btn.textContent = sysExternalAccess ? "LAN: ВКЛ" : "LAN: ВЫКЛ";
+      btn.style.borderColor = sysExternalAccess ? "var(--good)" : "#5b7ea8";
+    }
+    async function refreshAccessInfo() {
+      const data = await req("/api/system/info");
+      if (!data.ok) return null;
+      const host = data.host || "127.0.0.1";
+      const port = data.port || 8787;
+      const localIp = data.local_ip || host;
+      $("sys-net").textContent = `Адрес сервера: http://${localIp}:${port} (bind: ${host}:${port})`;
+      applyAutosleepStatus(data.autosleep);
+      sysExternalAccess = Boolean(data.external_access);
+      renderLanToggle();
+      applyAccessState(data.access || {});
+      return data;
+    }
+    function formatHms(totalSec) {
+      const sec = Math.max(0, Number(totalSec || 0));
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = Math.floor(sec % 60);
+      return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+    function formatNowHms() {
+      const d = new Date();
+      return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}:${String(d.getSeconds()).padStart(2, "0")}`;
+    }
+    function renderCountdown() {
+      const el = $("sys-countdown");
+      if (shutdownRemainingSeconds > 0) {
+        el.textContent = formatHms(shutdownRemainingSeconds);
+        el.style.color = shutdownRemainingSeconds <= 300 ? "var(--bad)" : "#60a5fa";
+        el.classList.remove("idle");
+        el.classList.add("active");
+      } else {
+        el.textContent = formatNowHms();
+        el.classList.remove("active");
+        el.classList.add("idle");
+      }
+    }
+    function applyAutosleepStatus(status) {
+      const st = status || {};
+      shutdownRemainingSeconds = st.active ? Number(st.remaining_seconds || 0) : 0;
+      renderCountdown();
+    }
+    function renderRemotePrintCooldown() {
+      const el = $("sys-print-cd");
+      if (!accessState.restricted_remote) {
+        el.style.display = "none";
+        return;
+      }
+      el.style.display = "block";
+      if (remotePrintCooldownSeconds > 0) {
+        el.textContent = `Гостевой режим: печать через ${formatHms(remotePrintCooldownSeconds)}`;
+      } else {
+        el.textContent = `Гостевой режим: печать не чаще 1 раза в ${accessState.print_cooldown_limit_seconds} сек`;
+      }
+    }
+    function renderCurrentUserRoleHint() {
+      const el = $("sys-user-role");
+      el.classList.toggle("role-self", accessState.is_local_client);
+      el.classList.toggle("role-guest", !accessState.is_local_client);
+      el.textContent = accessState.is_local_client ? "Сейчас: Локальный хост" : "Сейчас: Гость";
+    }
+    function cancelComAuto(key) {
+      const t = comAutoTimers[key];
+      if (t) clearTimeout(t);
+      comAutoTimers[key] = null;
+    }
+    async function disconnectComTarget(key, silent = false) {
+      if (key === "display") {
+        const data = await req("/api/display/disconnect", "POST", {});
+        if (!silent) setStatus("d-status", data.ok, data.ok ? "VFD COM отключен." : (data.error || "Ошибка отключения VFD."));
+      } else if (key === "scanner") {
+        const data = await req("/api/scanner/disconnect", "POST", {});
+        if (!silent) setStatus("s-status", data.ok, data.ok ? "Scanner COM отключен." : (data.error || "Ошибка отключения Scanner."));
+      }
+    }
+    function scheduleComAuto(key) {
+      cancelComAuto(key);
+      comAutoTimers[key] = setTimeout(() => {
+        disconnectComTarget(key, true);
+      }, COM_AUTO_DISCONNECT_SECONDS * 1000);
+    }
+    function refreshComAutoWatchers() {
+      const active = document.querySelector(".section.active")?.id || "";
+      if (active === "display") cancelComAuto("display");
+      else scheduleComAuto("display");
+
+      const scannerComActive = active === "scanner" && scannerUiTab === "vcom";
+      if (scannerComActive) cancelComAuto("scanner");
+      else scheduleComAuto("scanner");
+    }
+    function refreshDynamicTabsUi() {
+      TAB_GROUPS.misc = JSON.parse(JSON.stringify(BASE_TAB_GROUPS.misc));
+      if (!Boolean(accessState.can_autosleep)) {
+        TAB_GROUPS.misc = TAB_GROUPS.misc.filter(x => x.id !== "autosleep");
+        if (currentBigTab === "misc" && currentSubTab === "autosleep") {
+          currentSubTab = "warranty";
+        }
+      }
+    }
+    function applyAccessState(access) {
+      accessState = Object.assign({}, accessState, access || {});
+      remotePrintCooldownSeconds = Number(accessState.print_cooldown_seconds || 0);
+      renderRemotePrintCooldown();
+
+      const allowSystem = Boolean(accessState.can_system_control);
+      $("sys-lan-toggle").style.display = allowSystem ? "" : "none";
+      $("sys-com-disconnect-all").style.display = allowSystem ? "" : "none";
+      $("sys-stop").style.display = allowSystem ? "" : "none";
+      $("pp-clear-files").style.display = accessState.is_guest ? "none" : "";
+      $("k-clear").style.display = accessState.is_guest ? "none" : "";
+      $("w-save").style.display = allowSystem ? "" : "none";
+      $("scfg-upload-controls").style.display = allowSystem ? "block" : "none";
+      refreshDynamicTabsUi();
+      updateGuestMobileNav();
+      updateGuestMobileUxClass();
+      tabInit();
+      renderCurrentUserRoleHint();
+    }
+    let currentBigTab = "printers";
+    let currentSubTab = "printer_images";
+
+    function activateSection(sectionId) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      const sec = $(sectionId);
+      if (sec) sec.classList.add("active");
+      refreshComAutoWatchers();
+    }
+    function applyPrinterSubMode(subId) {
+      const images = $("p-images-block");
+      const text = $("p-text-block");
+      const pdf = $("p-pdf-block");
+      if (!images || !text || !pdf) return;
+      const isText = subId === "printer_text";
+      const isPdf = subId === "printer_pdf";
+      images.style.display = (!isText && !isPdf) ? "block" : "none";
+      text.style.display = isText ? "block" : "none";
+      pdf.style.display = isPdf ? "block" : "none";
+    }
+    function activateSubTab(subId) {
+      const group = TAB_GROUPS[currentBigTab] || [];
+      const found = group.find(x => x.id === subId) || group[0];
+      if (!found) return;
+      currentSubTab = found.id;
+      document.querySelectorAll("#sub-tabs .tab").forEach(btn => btn.classList.remove("active"));
+      const btn = document.querySelector(`#sub-tabs .tab[data-sub="${found.id}"]`);
+      if (btn) btn.classList.add("active");
+      if (currentBigTab === "printers") applyPrinterSubMode(found.id);
+      activateSection(found.section);
+    }
+    function renderSubTabs() {
+      const root = $("sub-tabs");
+      const group = TAB_GROUPS[currentBigTab] || [];
+      root.innerHTML = "";
+      group.forEach((sub) => {
+        const b = document.createElement("button");
+        b.className = "tab";
+        b.dataset.sub = sub.id;
+        b.textContent = sub.label;
+        b.onclick = () => activateSubTab(sub.id);
+        root.appendChild(b);
+      });
+      const desired = group.some(x => x.id === currentSubTab) ? currentSubTab : (group[0]?.id || "");
+      if (desired) activateSubTab(desired);
+      updateGuestMobileNav();
+    }
+    function updateGuestMobileNav() {
+      const show = Boolean(accessState.is_guest) && window.innerWidth <= 900;
+      $("guest-mobile-nav").style.display = show ? "block" : "none";
+      $("big-tabs").style.display = show ? "none" : "flex";
+      $("subtabs-wrap").style.display = show ? "none" : "flex";
+      if (!show) return;
+      const bigOrder = ["printers", "scanners", "vfd", "kktmain", "misc"];
+      const bigLabels = { printers: "Принтеры", scanners: "Сканеры", vfd: "Дисплеи", kktmain: "ККТ", misc: "Разное" };
+      $("gm-big").innerHTML = bigOrder.map(k => `<option value="${k}">${bigLabels[k]}</option>`).join("");
+      $("gm-big").value = currentBigTab;
+      const group = TAB_GROUPS[currentBigTab] || [];
+      $("gm-sub").innerHTML = group.map(x => `<option value="${x.id}">${x.label}</option>`).join("");
+      $("gm-sub").value = currentSubTab;
+    }
+    function updateGuestMobileUxClass() {
+      const on = Boolean(accessState.is_guest) && window.innerWidth <= 900;
+      document.body.classList.toggle("guest-mobile", on);
+    }
+    function tabInit() {
+      document.querySelectorAll(".top-tab").forEach((tab) => {
+        tab.onclick = () => {
+          document.querySelectorAll(".top-tab").forEach(t => t.classList.remove("active"));
+          tab.classList.add("active");
+          currentBigTab = tab.dataset.big;
+          renderSubTabs();
+        };
+      });
+      renderSubTabs();
+    }
+
+    function escapeHtml(s) {
+      return s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+    }
+    function highlightScannerTokens(text) {
+      let out = escapeHtml(text);
+      out = out.replace(/\[GS\]/g, '<span class="tok-gs">[GS]</span>');
+      out = out.replace(/\[ESC\]/g, '<span class="tok-esc">[ESC]</span>');
+      out = out.replace(/\[F(1[0-2]|[1-9])\]/g, '<span class="tok-fkey">$&</span>');
+      out = out.replace(/\[(NUMPAD[^\]]*|CTRL|ALT|SHIFT|TAB|ENTER|BACKSPACE|DEL|INS|HOME|END|PGUP|PGDN|LEFT|RIGHT|UP|DOWN|SPACE|META|CR|LF|CRLF)\]/gi, '<span class="tok-key">$&</span>');
+      return out;
+    }
+    function setScannerControlState(id, detected) {
+      const el = $(id);
+      if (!el) return;
+      el.classList.toggle("detected", Boolean(detected));
+      const state = el.querySelector(".state");
+      if (state) state.textContent = detected ? "✓" : "✕";
+    }
+    function renderScannerControls() {
+      setScannerControlState("s-ctrl-gs", scannerControls.gs);
+      setScannerControlState("s-ctrl-f8", scannerControls.f8);
+      setScannerControlState("s-ctrl-custom", scannerControls.customGs);
+      setScannerControlState("s-ctrl-cr", scannerControls.cr);
+      setScannerControlState("s-ctrl-custom-cr", scannerControls.customCr);
+    }
+    function resetScannerControls() {
+      scannerControls = { gs: false, f8: false, customGs: false, cr: false, customCr: false };
+      scannerAltNumpadBuffer = "";
+      renderScannerControls();
+    }
+    function updateScannerControlsFromStream(text) {
+      const stream = String(text || "");
+      scannerControls.gs ||= stream.includes("[GS]");
+      scannerControls.f8 ||= stream.includes("[F8]");
+      scannerControls.cr ||= /\[(CR|CRLF|ENTER)\]/i.test(stream);
+      renderScannerControls();
+    }
+    function renderScannerImageInversion() {
+      $("s-preview").classList.toggle("scanner-inverted", scannerPreviewInverted);
+      $("s-images").classList.toggle("scanner-inverted", scannerPreviewInverted);
+      $("s-invert-images").textContent = `Инверсия: ${scannerPreviewInverted ? "ВКЛ" : "ВЫКЛ"}`;
+    }
+    function scannerTokenCodes(token) {
+      const raw = String(token || "");
+      const key = raw.replace(/^\[|\]$/g, "").toUpperCase();
+      const special = { GS: [29], ESC: [27], CR: [13], LF: [10], CRLF: [13, 10], ENTER: [13], TAB: [9], SPACE: [32], BACKSPACE: [8], DEL: [46], INS: [45], CTRL: [17], ALT: [18], SHIFT: [16] };
+      if (special[key]) return special[key];
+      const numpad = /^NUMPAD\s+(ENTER|[0-9]|\+|-|\*|\/|\.)$/.exec(key);
+      if (numpad) {
+        const numpadCodes = { ENTER: 13, "+": 107, "-": 109, "*": 106, "/": 111, ".": 110 };
+        return [numpadCodes[numpad[1]] ?? (96 + Number(numpad[1]))];
+      }
+      const fn = /^F(1[0-2]|[1-9])$/.exec(key);
+      if (fn) return [111 + Number(fn[1])];
+      if (key === "]") return [221];
+      if (raw.length === 1) return [raw.toUpperCase().charCodeAt(0)];
+      return [];
+    }
+    function scannerCodesForLine(line) {
+      const text = String(line || "").replace(/[\r\n]+$/g, "");
+      const keyboardEvent = /^Key (?:Press|Release):\s*(.*)$/i.exec(text);
+      if (keyboardEvent) return scannerTokenCodes(keyboardEvent[1].trim());
+      const codes = [];
+      const tokenRe = /\[(NUMPAD\s+(?:ENTER|[0-9]|\+|-|\*|\/|\.)|GS|ESC|CRLF|CR|LF|ENTER|F(?:1[0-2]|[1-9])|TAB|SPACE|BACKSPACE|DEL|INS|CTRL|ALT|SHIFT)\]/gi;
+      let pos = 0;
+      for (const match of text.matchAll(tokenRe)) {
+        for (const ch of text.slice(pos, match.index)) codes.push(...scannerTokenCodes(ch));
+        codes.push(...scannerTokenCodes(match[0]));
+        pos = Number(match.index) + match[0].length;
+      }
+      for (const ch of text.slice(pos)) codes.push(...scannerTokenCodes(ch));
+      return codes;
+    }
+    function scannerCodeDisplayForLine(line, hexadecimal = false) {
+      const text = String(line || "").replace(/[\r\n]+$/g, "");
+      const keyboardEvent = /^Key (?:Press|Release):\s*(.*)$/i.exec(text);
+      const codes = scannerCodesForLine(line);
+      const values = codes.map(code => hexadecimal ? `0x${code.toString(16).toUpperCase().padStart(2, "0")}` : String(code));
+      if (!keyboardEvent) return values.join(" ");
+      const token = keyboardEvent[1].trim().replace(/^\[|\]$/g, "");
+      return `${token || "?"} = ${values.join(" ")}`;
+    }
+    function renderScannerCodeStreams(lines) {
+      const rows = Array.isArray(lines) ? lines : [];
+      $("s-stream-dec").innerHTML = rows.map(line => `<div class="scanner-stream-row">${escapeHtml(scannerCodeDisplayForLine(line))}</div>`).join("");
+      $("s-stream-hex").innerHTML = rows.map(line => `<div class="scanner-stream-row">${escapeHtml(scannerCodeDisplayForLine(line, true))}</div>`).join("");
+    }
+    function renderScannerTextStream(lines) {
+      const rows = Array.isArray(lines) ? lines : [];
+      return rows.map(line => `<div class="scanner-stream-row">${highlightScannerTokens(String(line || "").replace(/[\r\n]+$/g, ""))}</div>`).join("");
+    }
+    function syncScannerStreamScroll(source) {
+      if (scannerScrollSyncing) return;
+      scannerScrollSyncing = true;
+      ["s-stream", "s-stream-dec", "s-stream-hex"].forEach((id) => {
+        const target = $(id);
+        if (target !== source) {
+          target.scrollTop = source.scrollTop;
+          target.scrollLeft = source.scrollLeft;
+        }
+      });
+      scannerScrollSyncing = false;
+    }
+    function multilineHtml(text) {
+      return escapeHtml(text || "").replaceAll("\n", "<br>");
+    }
+
+    async function loadDisplay() {
+      const data = await req("/api/display/ports");
+      if (!data.ok) return setStatus("d-status", false, data.error);
+      $("d-port").innerHTML = data.ports.map(p => `<option>${p}</option>`).join("");
+      setStatus("d-status", true, JSON.stringify(data.status));
+    }
+    async function displayAction(path, body = null) {
+      const data = await req(path, "POST", body);
+      if (!data.ok) return setStatus("d-status", false, data.error);
+      setStatus("d-status", true, JSON.stringify(data.status));
+    }
+    function prettyDate(v) {
+      if (!v) return "-";
+      const s = String(v);
+      const d = new Date(s);
+      if (Number.isNaN(d.getTime())) return s;
+      return d.toLocaleString("ru-RU");
+    }
+    async function loadDisplayInfo() {
+      const data = await req("/api/display/system-info");
+      if (!data.ok) return setStatus("di-status", false, data.error || "Ошибка получения информации.");
+      const info = data.info || {};
+      const os = info.os || {};
+      $("di-os").innerHTML = `
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:8px">
+          <div class="info-cell"><b>ОС</b><br>${escapeHtml(os.Caption || "-")}</div>
+          <div class="info-cell"><b>Версия</b><br>${escapeHtml(os.Version || "-")}</div>
+          <div class="info-cell"><b>Build</b><br>${escapeHtml(os.BuildNumber || "-")}</div>
+        </div>
+      `;
+
+      const gpus = Array.isArray(info.gpus) ? info.gpus : (info.gpus ? [info.gpus] : []);
+      if (!gpus.length) {
+        $("di-gpu").innerHTML = `<div class="mono">Нет данных по видеокартам.</div>`;
+      } else {
+        const rows = gpus.map((g, i) => `
+          <tr>
+            <td>#${i + 1}</td>
+            <td>${escapeHtml(g.Name || "-")}</td>
+            <td>${escapeHtml(g.VideoProcessor || "-")}</td>
+            <td>${escapeHtml(g.DriverVersion || "-")}<br><span class="mono">${escapeHtml(prettyDate(g.DriverDate))}</span></td>
+            <td class="mono">${escapeHtml((g.InfFilename || "-") + " " + (g.InfSection || ""))}</td>
+            <td>${Number(g.CurrentHorizontalResolution || 0)}x${Number(g.CurrentVerticalResolution || 0)} @ ${Number(g.CurrentRefreshRate || 0)}Hz</td>
+          </tr>
+        `).join("");
+        $("di-gpu").innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>Видеокарта</th><th>GPU</th><th>Драйвер</th><th>INF</th><th>Текущий режим</th></tr></thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      const mons = Array.isArray(info.monitors) ? info.monitors : (info.monitors ? [info.monitors] : []);
+      const desk = Array.isArray(info.desktop_monitors) ? info.desktop_monitors : (info.desktop_monitors ? [info.desktop_monitors] : []);
+      if (!mons.length && !desk.length) {
+        $("di-monitors").innerHTML = `<div class="mono">Нет данных по мониторам.</div>`;
+      } else {
+        const monRows = mons.map((m, i) => `
+          <tr>
+            <td>#${i + 1}</td>
+            <td>${escapeHtml((m.manufacturer || "").trim() || "-")} ${escapeHtml((m.model || "").trim() || "")}</td>
+            <td class="mono">${escapeHtml(m.serial || "-")}</td>
+            <td>${escapeHtml(m.connection_type || "UNKNOWN")}</td>
+          </tr>
+        `).join("");
+        const deskRows = desk.map((m, i) => `
+          <tr>
+            <td>Desktop#${i + 1}</td>
+            <td>${escapeHtml(m.Name || "-")}</td>
+            <td>${Number(m.ScreenWidth || 0)}x${Number(m.ScreenHeight || 0)}</td>
+            <td>${escapeHtml(m.Status || "-")}</td>
+          </tr>
+        `).join("");
+        $("di-monitors").innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>Монитор</th><th>Серийный №</th><th>Подключение</th></tr></thead>
+              <tbody>${monRows || `<tr><td colspan="4">Нет данных WMI по мониторам.</td></tr>`}</tbody>
+            </table>
+          </div>
+          <div class="table-wrap" style="margin-top:8px">
+            <table>
+              <thead><tr><th>#</th><th>Desktop Monitor</th><th>Разрешение</th><th>Статус</th></tr></thead>
+              <tbody>${deskRows || `<tr><td colspan="4">Нет данных Win32_DesktopMonitor.</td></tr>`}</tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      const modes = Array.isArray(data.display_modes) ? data.display_modes : [];
+      if (!modes.length) {
+        $("di-modes").innerHTML = `<div class="mono">Нет данных по режимам экрана.</div>`;
+      } else {
+        $("di-modes").innerHTML = modes.map((d, i) => {
+          const title = escapeHtml(d.device_string || d.device_name || "-");
+          const m = Array.isArray(d.modes) ? d.modes : [];
+          const chips = m.length
+            ? m.slice(-60).map(x => `<span class="tab" style="padding:4px 8px; font-size:12px">${x.width}x${x.height}@${x.hz || 0}</span>`).join(" ")
+            : `<span class="mono">Режимы не найдены</span>`;
+          return `
+            <div class="info-card" style="margin-top:8px">
+              <b>#${i + 1} ${title}</b>
+              <div class="mono" style="margin-top:4px; color:var(--muted)">Найдено режимов: ${m.length}</div>
+              <div class="row" style="margin-top:8px">${chips}</div>
+            </div>
+          `;
+        }).join("");
+      }
+      setStatus("di-status", true, "Информация о дисплеях обновлена.");
+    }
+    function initDisplayTest() {
+      displayDiag.patterns = [
+        { id: "black", title: "Черный" },
+        { id: "white", title: "Белый" },
+        { id: "red", title: "Красный" },
+        { id: "green", title: "Зеленый" },
+        { id: "blue", title: "Синий" },
+        { id: "gray", title: "Серый" },
+        { id: "bars", title: "Цветные полосы" },
+        { id: "gradient", title: "Градиент" },
+        { id: "rainbow", title: "Радуга" },
+        { id: "checker", title: "Шахматка" },
+      ];
+      $("dt-pattern").innerHTML = displayDiag.patterns.map((p, i) => `<option value="${i}">${p.title}</option>`).join("");
+      $("dt-pattern").value = "0";
+      drawDisplayPattern(0);
+    }
+    function drawDisplayPattern(index) {
+      const canvas = $("dt-canvas");
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = Math.max(320, Math.floor(rect.width));
+      canvas.height = Math.max(220, Math.floor(rect.height));
+      const ctx = canvas.getContext("2d");
+      const p = displayDiag.patterns[index] || displayDiag.patterns[0];
+      displayDiag.idx = index;
+      $("dt-pattern").value = String(index);
+      const w = canvas.width;
+      const h = canvas.height;
+
+      const fillSolid = (c) => { ctx.fillStyle = c; ctx.fillRect(0, 0, w, h); };
+      if (p.id === "black") fillSolid("#000");
+      else if (p.id === "white") fillSolid("#fff");
+      else if (p.id === "red") fillSolid("#f00");
+      else if (p.id === "green") fillSolid("#0f0");
+      else if (p.id === "blue") fillSolid("#00f");
+      else if (p.id === "gray") fillSolid("#888");
+      else if (p.id === "bars") {
+        const cols = ["#ff0000", "#00ff00", "#0000ff", "#ffff00", "#00ffff", "#ff00ff", "#ffffff", "#000000"];
+        const bw = Math.ceil(w / cols.length);
+        cols.forEach((c, i) => { ctx.fillStyle = c; ctx.fillRect(i * bw, 0, bw, h); });
+      } else if (p.id === "gradient") {
+        const g = ctx.createLinearGradient(0, 0, w, 0);
+        g.addColorStop(0, "#000");
+        g.addColorStop(1, "#fff");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+      } else if (p.id === "rainbow") {
+        const g = ctx.createLinearGradient(0, 0, w, 0);
+        ["#ff0000", "#ff7f00", "#ffff00", "#00ff00", "#00ffff", "#0000ff", "#8b00ff"].forEach((c, i, arr) => g.addColorStop(i / (arr.length - 1), c));
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+      } else if (p.id === "checker") {
+        const s = Math.max(24, Math.floor(Math.min(w, h) / 10));
+        for (let y = 0; y < h; y += s) {
+          for (let x = 0; x < w; x += s) {
+            const dark = ((x / s) + (y / s)) % 2 === 0;
+            ctx.fillStyle = dark ? "#111" : "#eee";
+            ctx.fillRect(x, y, s, s);
+          }
+        }
+      }
+      setStatus("dt-status", true, `Паттерн: ${p.title}`);
+    }
+    function displayTestNext(delta) {
+      const n = displayDiag.patterns.length;
+      const idx = (displayDiag.idx + delta + n) % n;
+      drawDisplayPattern(idx);
+    }
+    function displayTestInteractiveActive() {
+      return document.fullscreenElement === $("dt-canvas") || (currentBigTab === "vfd" && currentSubTab === "display_test");
+    }
+    function displayTestKeyHandler(e) {
+      if (!displayTestInteractiveActive()) return;
+      const k = e.key || "";
+      if (k === " " || k === "Spacebar" || k === "ArrowRight" || k === "ArrowDown") {
+        e.preventDefault();
+        displayTestNext(1);
+      } else if (k === "ArrowLeft" || k === "ArrowUp") {
+        e.preventDefault();
+        displayTestNext(-1);
+      }
+    }
+    function toggleDisplayTestAuto() {
+      if (displayDiag.autoTimer) {
+        clearInterval(displayDiag.autoTimer);
+        displayDiag.autoTimer = null;
+        $("dt-auto").textContent = "Авто: ВЫКЛ";
+        return;
+      }
+      const sec = Math.max(1, Number($("dt-interval").value || 3));
+      displayDiag.autoTimer = setInterval(() => displayTestNext(1), sec * 1000);
+      $("dt-auto").textContent = "Авто: ВКЛ";
+    }
+    async function displayTestFullscreen() {
+      const canvas = $("dt-canvas");
+      try {
+        if (document.fullscreenElement) {
+          await document.exitFullscreen();
+        } else {
+          await canvas.requestFullscreen();
+        }
+      } catch (e) {}
+      setTimeout(() => drawDisplayPattern(displayDiag.idx), 120);
+    }
+
+    function printOpts() {
+      return {
+        printer: $("p-printer").value,
+        copies: Number($("p-copies").value || 1),
+        label_width_mm: Number($("p-w").value || 60),
+        label_height_mm: Number($("p-h").value || 40),
+        dither_enabled: printerDitherEnabled,
+        dither_level: Number($("p-dither-level").value || 1),
+      };
+    }
+    function pdfPrintOpts() {
+      return {
+        printer: $("pp-printer").value,
+        file_id: $("pp-file").value,
+        page: Number($("pp-page").value || 1),
+        copies: Number($("pp-copies").value || 1),
+        label_width_mm: Number($("pp-w").value || 60),
+        label_height_mm: Number($("pp-h").value || 40),
+        dither_enabled: $("pp-dither").checked,
+        dither_level: Number($("pp-dither-level").value || 1),
+        invert: $("pp-invert").checked,
+        scale_percent: Number($("pp-scale").value || 100),
+      };
+    }
+    function updatePrinterPreview() {
+      if (!selectedImage) {
+        $("p-preview").style.display = "none";
+        $("p-preview-meta").textContent = "Превью: выбери изображение";
+        return;
+      }
+      const q = new URLSearchParams({
+        label_width_mm: String(Number($("p-w").value || 60)),
+        label_height_mm: String(Number($("p-h").value || 40)),
+        dither_enabled: printerDitherEnabled ? "1" : "0",
+        dither_level: String(Number($("p-dither-level").value || 1)),
+        t: String(Date.now()),
+      });
+      $("p-preview").src = `/api/printer/preview/${encodeURIComponent(selectedImage)}?${q.toString()}`;
+      $("p-preview").style.display = "block";
+      $("p-preview-meta").textContent = `Превью: дизеринг=${printerDitherEnabled ? "ВКЛ" : "ВЫКЛ"}, уровень=${Number($("p-dither-level").value || 1).toFixed(2)}`;
+    }
+    function renderPrinterDither() {
+      $("p-dither-toggle").textContent = printerDitherEnabled ? "ВКЛ" : "ВЫКЛ";
+      $("p-dither-toggle").style.borderColor = printerDitherEnabled ? "var(--accent)" : "var(--line)";
+      $("p-dither-value").textContent = Number($("p-dither-level").value || 1).toFixed(2);
+      updatePrinterPreview();
+    }
+    function renderPdfDither() {
+      $("pp-dither-value").textContent = Number($("pp-dither-level").value || 1).toFixed(2);
+      $("pp-scale-value").textContent = String(Number($("pp-scale").value || 100));
+      updatePdfPreview();
+    }
+    async function loadPrintersAndImages() {
+      const [p, i] = await Promise.all([req("/api/printer/printers"), req("/api/printer/images")]);
+      if (!p.ok) return setStatus("p-status", false, p.error);
+      const previousTextPrinter = $("p-text-printer").value;
+      $("p-printer").innerHTML = p.printers.map(x => `<option>${x}</option>`).join("");
+      $("p-text-printer").innerHTML = p.printers.map(x => `<option>${x}</option>`).join("");
+      $("pp-printer").innerHTML = p.printers.map(x => `<option>${x}</option>`).join("");
+      $("p-text-printer").value = p.printers.includes(previousTextPrinter) ? previousTextPrinter : $("p-printer").value;
+      if (!i.ok) return setStatus("p-status", false, i.error);
+      if (i.default_dir && i.uploaded_dir) {
+        $("p-dirs").textContent = `Папка по умолчанию: ${i.default_dir} | Папка загрузок: ${i.uploaded_dir}`;
+      }
+      const root = $("p-images");
+      root.innerHTML = "";
+      i.images.forEach((img) => {
+        const div = document.createElement("div");
+        div.className = "card" + (selectedImage === img.id ? " active" : "");
+        div.innerHTML = `<img src="/api/printer/images/${encodeURIComponent(img.id)}"><div class="mono">${escapeHtml(img.name)}</div><div class="mono" style="color:var(--muted)">источник: ${escapeHtml(img.source)}</div>`;
+        div.onclick = () => { selectedImage = img.id; loadPrintersAndImages(); };
+        root.appendChild(div);
+      });
+      if (!selectedImage && i.images.length) selectedImage = i.images[0].id;
+      const selectedMeta = i.images.find(x => x.id === selectedImage);
+      $("p-selected").textContent = selectedMeta ? `Выбрано: ${selectedMeta.name} (${selectedMeta.source})` : "Выбрано: ничего";
+      updatePrinterPreview();
+      setStatus("p-status", true, `Изображений: ${i.images.length}`);
+    }
+    async function loadPdfFiles() {
+      const data = await req("/api/printer/pdf/files");
+      if (!data.ok) return setStatus("p-status", false, data.error);
+      const prev = $("pp-file").value;
+      $("pp-file").innerHTML = (data.files || []).map(f => `<option value="${escapeHtml(f.id)}">${escapeHtml(f.name)}</option>`).join("");
+      if (prev && (data.files || []).some(f => f.id === prev)) {
+        $("pp-file").value = prev;
+      } else if ((data.files || []).length) {
+        $("pp-file").value = data.files[0].id;
+      } else {
+        $("pp-file").value = "";
+      }
+      selectedPdfFile = $("pp-file").value || "";
+      const cache = data.cache || {};
+      $("pp-meta").textContent = `PDF папка: ${data.dir || ""} | открыто документов в кэше: ${cache.open_docs || 0} | авто-выгрузка: ${cache.idle_unload_seconds || 90} сек`;
+      await loadPdfFileInfo();
+    }
+    async function loadPdfFileInfo() {
+      const fileId = $("pp-file").value || "";
+      if (!fileId) {
+        selectedPdfPages = 0;
+        $("pp-preview").style.display = "none";
+        $("pp-preview-meta").textContent = "Превью PDF: выбери файл";
+        return;
+      }
+      selectedPdfFile = fileId;
+      const info = await req(`/api/printer/pdf/info/${encodeURIComponent(fileId)}`);
+      if (!info.ok) return setStatus("p-status", false, info.error);
+      selectedPdfPages = Number(info.pages || 0);
+      const cur = Math.min(Math.max(1, Number($("pp-page").value || 1)), Math.max(1, selectedPdfPages));
+      $("pp-page").value = cur;
+      $("pp-page").max = Math.max(1, selectedPdfPages);
+      await updatePdfPreview();
+    }
+    async function updatePdfPreview() {
+      const fileId = $("pp-file").value || "";
+      if (!fileId) {
+        $("pp-preview").style.display = "none";
+        $("pp-preview-meta").textContent = "Превью PDF: выбери файл";
+        return;
+      }
+      const page = Math.max(1, Number($("pp-page").value || 1));
+      const opts = pdfPrintOpts();
+      const q = new URLSearchParams({
+        page: String(page),
+        label_width_mm: String(opts.label_width_mm),
+        label_height_mm: String(opts.label_height_mm),
+        dither_enabled: opts.dither_enabled ? "1" : "0",
+        dither_level: String(opts.dither_level),
+        invert: opts.invert ? "1" : "0",
+        scale_percent: String(opts.scale_percent),
+        t: String(Date.now()),
+      });
+      $("pp-preview").src = `/api/printer/pdf/preview/${encodeURIComponent(fileId)}?${q.toString()}`;
+      $("pp-preview").style.display = "block";
+      $("pp-preview-meta").textContent = `Страница ${page} из ${selectedPdfPages || "?"} | размер=${opts.scale_percent}% | инверсия=${opts.invert ? "ВКЛ" : "ВЫКЛ"} | дизеринг=${opts.dither_enabled ? "ВКЛ" : "ВЫКЛ"} (${Number(opts.dither_level).toFixed(2)})`;
+    }
+    async function pdfAction(path, body) {
+      const isAll = path.endsWith("/all");
+      const btn = isAll ? $("pp-print-all") : $("pp-print-page");
+      const prevText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = isAll ? "Печать документа..." : "Печать теста...";
+      setStatus("p-status", true, "Отправка PDF в печать, подожди...");
+      try {
+        const data = await req(path, "POST", body);
+        setStatus("p-status", data.ok, data.ok ? (data.message || "OK") : data.error);
+        await loadPdfFiles();
+        if (accessState.restricted_remote) {
+          await refreshAccessInfo();
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = prevText;
+      }
+    }
+    async function printerAction(path, body) {
+      const data = await req(path, "POST", body);
+      setStatus("p-status", data.ok, data.ok ? (data.message || "OK") : data.error);
+      if (accessState.restricted_remote) {
+        await refreshAccessInfo();
+      }
+    }
+
+    async function loadScanner() {
+      const data = await req("/api/scanner/ports");
+      if (!data.ok) return setStatus("s-status", false, data.error);
+      $("s-port").innerHTML = data.ports.map(p => `<option>${p}</option>`).join("");
+      setStatus("s-status", true, JSON.stringify(data.status));
+      const imgs = await req("/api/scanner/images");
+      if (imgs.ok) {
+        $("s-images").innerHTML = "";
+        imgs.images.forEach((name) => {
+          const card = document.createElement("div");
+          card.className = "card";
+          card.innerHTML = `<img src="/api/scanner/images/${encodeURIComponent(name)}"><div class="mono">${escapeHtml(name)}</div>`;
+          card.onclick = () => showScannerPreview(name);
+          $("s-images").appendChild(card);
+        });
+        if (imgs.images.length && !$("s-preview").src) {
+          showScannerPreview(imgs.images[0]);
+        }
+        renderScannerImageInversion();
+      }
+    }
+    async function loadScannerAutoClear() {
+      const data = await req("/api/scanner/autoclear");
+      if (!data.ok) return;
+      const config = data.config || {};
+      $("s-auto-clear").checked = Boolean(config.enabled);
+      $("s-auto-clear-seconds").value = Number(config.seconds || 10);
+      $("s-auto-clear-seconds").disabled = !config.enabled;
+    }
+    async function saveScannerAutoClear() {
+      const data = await req("/api/scanner/autoclear", "POST", {
+        enabled: $("s-auto-clear").checked,
+        seconds: Number($("s-auto-clear-seconds").value || 10),
+      });
+      if (!data.ok) return setStatus("s-status", false, data.error || "Не удалось сохранить автоочистку.");
+      const config = data.config || {};
+      $("s-auto-clear").checked = Boolean(config.enabled);
+      $("s-auto-clear-seconds").value = Number(config.seconds || 10);
+      $("s-auto-clear-seconds").disabled = !config.enabled;
+      setStatus("s-status", true, config.enabled ? `Автоочистка: ${config.seconds} сек.` : "Автоочистка выключена.");
+    }
+    function scannerConfigActiveModel() {
+      const newModel = ($("scfg-model-new").value || "").trim();
+      if (newModel) return newModel;
+      return ($("scfg-model-select").value || "").trim();
+    }
+    function showScannerConfigFullscreen(item) {
+      if (!item) return;
+      const ov = $("scfg-fs-overlay");
+      const img = $("scfg-fs-img");
+      img.src = `/api/scanner/configs/image/${encodeURIComponent(item.image_name)}?t=${Date.now()}`;
+      ov.style.display = "flex";
+      if (!document.fullscreenElement && ov.requestFullscreen) {
+        ov.requestFullscreen().catch(() => {});
+      }
+    }
+    async function editScannerConfigItem(item) {
+      if (!item) return;
+      if (!accessState.can_system_control) return setStatus("scfg-status", false, "Недоступно в гостевом режиме.");
+      const model = await uiPrompt("Модель сканера:", item.model || "", "Редактирование");
+      if (model == null) return;
+      const desc = await uiPrompt("Описание настройки:", item.description || "", "Редактирование");
+      if (desc == null) return;
+      const data = await req("/api/scanner/configs/update", "POST", { id: item.id, model, description: desc });
+      if (!data.ok) return setStatus("scfg-status", false, data.error);
+      scannerCfgState.selected = item.id;
+      await loadScannerConfigs();
+      setStatus("scfg-status", true, data.message || "Обновлено.");
+    }
+    function renderScannerConfigList() {
+      const root = $("scfg-list");
+      root.innerHTML = "";
+      const items = scannerCfgState.items || [];
+      const grouped = {};
+      for (const it of items) {
+        const key = (it.model || "Без модели").trim() || "Без модели";
+        if (!grouped[key]) grouped[key] = [];
+        grouped[key].push(it);
+      }
+      const modelKeys = Object.keys(grouped).sort((a, b) => a.localeCompare(b, "ru", { sensitivity: "base" }));
+      for (const mk of modelKeys) {
+        const title = document.createElement("div");
+        title.className = "scfg-group-title";
+        title.textContent = mk;
+        root.appendChild(title);
+
+        const groupWrap = document.createElement("div");
+        groupWrap.className = "scfg-group-row";
+        for (const item of grouped[mk]) {
+          const card = document.createElement("div");
+          card.className = "card scfg-card" + (scannerCfgState.selected === item.id ? " active" : "");
+          const editBtn = accessState.can_system_control ? `<button class="btn-small scfg-edit" data-id="${item.id}">Редактировать</button>` : "";
+          const delBtn = accessState.can_system_control ? `<button class="btn-small scfg-del" data-id="${item.id}">Удалить</button>` : "";
+          card.innerHTML = `
+            <div class="scfg-thumb"><img src="/api/scanner/configs/image/${encodeURIComponent(item.image_name)}"></div>
+            <div class="mono scfg-meta">${escapeHtml(item.description || "-")}</div>
+            <div class="mono scfg-time">${escapeHtml(item.created_at || "-")}</div>
+            <div class="row scfg-actions">
+              <button class="btn-small scfg-full-item" data-id="${item.id}">Открыть во весь экран</button>
+              ${editBtn}
+              ${delBtn}
+            </div>
+          `;
+          card.onclick = () => {
+            scannerCfgState.selected = item.id;
+            renderScannerConfigList();
+          };
+          groupWrap.appendChild(card);
+        }
+        root.appendChild(groupWrap);
+      }
+      root.querySelectorAll(".scfg-full-item").forEach((btn) => btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const id = btn.getAttribute("data-id") || "";
+        const item = (scannerCfgState.items || []).find(x => x.id === id);
+        if (!item) return;
+        scannerCfgState.selected = item.id;
+        renderScannerConfigList();
+        showScannerConfigFullscreen(item);
+      }));
+      root.querySelectorAll(".scfg-edit").forEach((btn) => btn.addEventListener("click", async (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const id = btn.getAttribute("data-id") || "";
+        const item = (scannerCfgState.items || []).find(x => x.id === id);
+        if (!item) return;
+        await editScannerConfigItem(item);
+      }));
+      root.querySelectorAll(".scfg-del").forEach((btn) => btn.addEventListener("click", async (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const id = btn.getAttribute("data-id") || "";
+        if (!id) return;
+        if (!await uiConfirm("Удалить эту конфигурацию?")) return;
+        const data = await req("/api/scanner/configs/delete", "POST", { id });
+        if (!data.ok) return setStatus("scfg-status", false, data.error);
+        if (scannerCfgState.selected === id) scannerCfgState.selected = "";
+        await loadScannerConfigs();
+        setStatus("scfg-status", true, data.message || "Удалено.");
+      }));
+    }
+    async function loadScannerConfigs() {
+      const data = await req("/api/scanner/configs");
+      if (!data.ok) return setStatus("scfg-status", false, data.error);
+      scannerCfgState.items = data.items || [];
+      scannerCfgState.models = data.models || [];
+      const sel = $("scfg-model-select");
+      sel.innerHTML = "";
+      const first = document.createElement("option");
+      first.value = "";
+      first.textContent = "Выберите";
+      sel.appendChild(first);
+      for (const m of scannerCfgState.models) {
+        const opt = document.createElement("option");
+        opt.value = String(m || "");
+        opt.textContent = String(m || "");
+        sel.appendChild(opt);
+      }
+      renderScannerConfigList();
+      if ((!scannerCfgState.selected || !scannerCfgState.items.some(x => x.id === scannerCfgState.selected)) && scannerCfgState.items.length) {
+        scannerCfgState.selected = scannerCfgState.items[0].id;
+        renderScannerConfigList();
+      }
+      setStatus("scfg-status", true, `Конфигураций: ${scannerCfgState.items.length}`);
+    }
+    async function uploadScannerConfigFile(file) {
+      if (!accessState.can_system_control) return setStatus("scfg-status", false, "Недоступно в гостевом режиме.");
+      const f = file;
+      if (!f) return setStatus("scfg-status", false, "Выберите изображение.");
+      const model = scannerConfigActiveModel();
+      if (!model) return setStatus("scfg-status", false, "Выберите или введите модель сканера.");
+      const form = new FormData();
+      form.append("model", model);
+      form.append("description", $("scfg-desc").value || "");
+      form.append("file", f);
+      const data = await req("/api/scanner/configs/upload", "POST", null, form);
+      if (!data.ok) return setStatus("scfg-status", false, data.error);
+      $("scfg-file").value = "";
+      $("scfg-model-new").value = "";
+      await loadScannerConfigs();
+      const item = data.item || null;
+      if (item) scannerCfgState.selected = item.id;
+      renderScannerConfigList();
+      setStatus("scfg-status", true, data.message || "Загружено.");
+    }
+    function imageFileFromClipboardEvent(e) {
+      const files = Array.from(e?.clipboardData?.files || []);
+      const f1 = files.find(f => String(f.type || "").startsWith("image/"));
+      if (f1) return f1;
+      const items = Array.from(e?.clipboardData?.items || []);
+      const imgItem = items.find(it => String(it.type || "").startsWith("image/"));
+      if (imgItem) return imgItem.getAsFile();
+      return null;
+    }
+    async function pasteImageFromClipboardApi() {
+      if (!navigator.clipboard || !navigator.clipboard.read) {
+        setStatus("scfg-status", false, "Браузер не поддерживает чтение изображений из буфера.");
+        return;
+      }
+      try {
+        const items = await navigator.clipboard.read();
+        for (const it of items) {
+          const t = (it.types || []).find(x => String(x).startsWith("image/"));
+          if (!t) continue;
+          const blob = await it.getType(t);
+          const ext = String(t).includes("png") ? "png" : "jpg";
+          const file = new File([blob], `clipboard.${ext}`, { type: t });
+          await uploadScannerConfigFile(file);
+          return;
+        }
+        setStatus("scfg-status", false, "В буфере не найдено изображение.");
+      } catch (e) {
+        setStatus("scfg-status", false, "Не удалось прочитать буфер. Нажми Ctrl+V в зоне загрузки.");
+      }
+    }
+    function seaWarOptions() {
+      return {
+        printer: $("sw-printer").value,
+        label_width_mm: Number($("sw-w").value || 60),
+        label_height_mm: Number($("sw-h").value || 30),
+        grid_size: Number($("sw-grid").value || 10),
+        is_check_label: $("sw-check").checked,
+        ship_display_mode: seaWarMode,
+      };
+    }
+    function renderSeaWarMode() {
+      const isOutline = seaWarMode === "outline";
+      $("sw-mode-toggle").textContent = isOutline ? "Жирная рамка" : "Дизеринг";
+      $("sw-mode-toggle").style.borderColor = isOutline ? "var(--accent)" : "var(--line)";
+    }
+    async function loadSeaWar() {
+      const data = await req("/api/seawar/info");
+      if (!data.ok) return setStatus("sw-status", false, data.error);
+      $("sw-printer").innerHTML = (data.printers || []).map(p => `<option>${p}</option>`).join("");
+      if (data.defaults) {
+        $("sw-w").value = data.defaults.label_width_mm ?? 60;
+        $("sw-h").value = data.defaults.label_height_mm ?? 30;
+        $("sw-grid").value = String(data.defaults.grid_size ?? 10);
+        $("sw-check").checked = Boolean(data.defaults.is_check_label);
+        seaWarMode = data.defaults.ship_display_mode || "outline";
+        renderSeaWarMode();
+      }
+      await req("/api/seawar/generate", "POST", seaWarOptions());
+      await refreshSeaWarPreview();
+      setStatus("sw-status", true, "SeaWar готов");
+    }
+    async function refreshSeaWarPreview() {
+      const opts = seaWarOptions();
+      const q = new URLSearchParams({
+        label_width_mm: String(opts.label_width_mm),
+        label_height_mm: String(opts.label_height_mm),
+        grid_size: String(opts.grid_size),
+        is_check_label: opts.is_check_label ? "1" : "0",
+        ship_display_mode: opts.ship_display_mode,
+        show_ships: seaWarShowShips ? "1" : "0",
+        t: String(Date.now()),
+      });
+      $("sw-preview").src = `/api/seawar/preview?${q.toString()}`;
+      $("sw-preview").style.display = "block";
+      $("sw-toggle-ships").textContent = seaWarShowShips ? "Скрыть корабли" : "Показать корабли";
+      $("sw-preview-meta").textContent = seaWarShowShips ? "Превью: поле с кораблями" : "Превью: поле без кораблей";
+    }
+    function showScannerPreview(name) {
+      const img = $("s-preview");
+      img.src = `/api/scanner/images/${encodeURIComponent(name)}`;
+      img.style.display = "block";
+      $("s-preview-name").textContent = name;
+      renderScannerImageInversion();
+    }
+    function refreshScannerDataMatrix() {
+      const q = new URLSearchParams({
+        text: $("s-dm-text").value || "",
+        inverted: $("s-dm-invert").checked ? "1" : "0",
+        style: $("s-dm-style").value || "square",
+        dot_scale: $("s-dm-dot-scale").value || "0.75",
+        t: String(Date.now()),
+      });
+      const image = $("s-dm-preview");
+      $("s-dm-status").textContent = "Генерация DataMatrix...";
+      image.style.display = "block";
+      image.onload = () => setStatus("s-dm-status", true, "DataMatrix готов к сканированию.");
+      image.onerror = () => setStatus("s-dm-status", false, "Не удалось сгенерировать DataMatrix. Перезапусти сервер и проверь содержимое.");
+      image.src = `/api/scanner/datamatrix?${q.toString()}`;
+    }
+    function renderScannerDataMatrixStyleControls() {
+      const dots = $("s-dm-style").value === "dots";
+      $("s-dm-dot-controls").style.display = dots ? "flex" : "none";
+      $("s-dm-dot-scale-value").textContent = Number($("s-dm-dot-scale").value || 0.75).toFixed(2);
+    }
+    function insertScannerDataMatrixGs() {
+      const input = $("s-dm-text");
+      const start = input.selectionStart ?? input.value.length;
+      const end = input.selectionEnd ?? start;
+      input.value = `${input.value.slice(0, start)}[GS]${input.value.slice(end)}`;
+      input.selectionStart = input.selectionEnd = start + 4;
+      input.focus();
+      refreshScannerDataMatrix();
+    }
+    async function loadScannerStream() {
+      const data = await req("/api/scanner/stream?limit=400");
+      if (!data.ok) return;
+      const generation = Number(data.generation || 0);
+      if (scannerStreamGeneration !== null && generation !== scannerStreamGeneration) resetScannerControls();
+      scannerStreamGeneration = generation;
+      const streamEl = $("s-stream");
+      const wasNearBottom = (streamEl.scrollHeight - streamEl.scrollTop - streamEl.clientHeight) < 24;
+      const prevTop = streamEl.scrollTop;
+      const prevHeight = streamEl.scrollHeight;
+      const joined = data.lines.join("");
+      streamEl.innerHTML = renderScannerTextStream(data.lines);
+      renderScannerCodeStreams(data.lines);
+      updateScannerControlsFromStream(joined);
+      const now = Date.now();
+      const allowAuto = now >= scannerScrollPauseUntil;
+      if (allowAuto && wasNearBottom) {
+        streamEl.scrollTop = streamEl.scrollHeight;
+      } else {
+        const delta = streamEl.scrollHeight - prevHeight;
+        streamEl.scrollTop = Math.max(0, prevTop + delta);
+      }
+      syncScannerStreamScroll(streamEl);
+    }
+    async function scannerAction(path, body = null) {
+      const data = await req(path, "POST", body);
+      if (!data.ok) return setStatus("s-status", false, data.error);
+      if (data.status) setStatus("s-status", true, JSON.stringify(data.status));
+      await loadScannerStream();
+    }
+    async function sendKeyboardEvent(eventType, key, code = "") {
+      if (scannerMode !== "keyboard") return;
+      await req("/api/scanner/keyboard/event", "POST", { event_type: eventType, key, code });
+    }
+    function isScannerKeyboardModeActive() {
+      return scannerMode === "keyboard" && $("scanner").classList.contains("active");
+    }
+    function isFunctionKey(evt) {
+      const k = String(evt.key || "").toUpperCase();
+      const c = String(evt.code || "").toUpperCase();
+      return /^F([1-9]|1[0-2])$/.test(k) || /^F([1-9]|1[0-2])$/.test(c);
+    }
+    function formatScannerCombo(evt) {
+      const parts = [];
+      if (evt.ctrlKey) parts.push("Ctrl");
+      if (evt.altKey) parts.push("Alt");
+      if (evt.shiftKey) parts.push("Shift");
+      if (evt.metaKey) parts.push("Meta");
+      const code = String(evt.code || "");
+      const key = code === "NumpadEnter" ? "Numpad Enter" : (code.match(/^Numpad([0-9])$/) ? `Numpad ${code.slice(-1)}` : String(evt.key || code || ""));
+      if (!/^(Control|Alt|Shift|Meta)$/i.test(key)) parts.push(key.length === 1 ? key.toUpperCase() : key);
+      return parts.join(" + ");
+    }
+    function normalizeScannerCombo(value) {
+      return String(value || "").replace(/\s+/g, "").toUpperCase();
+    }
+    function captureScannerCombo(evt) {
+      if (!scannerComboRecording) return false;
+      const combo = formatScannerCombo(evt);
+      if (!combo || /^(CTRL|ALT|SHIFT|META)$/i.test(combo)) return true;
+      evt.preventDefault();
+      evt.stopPropagation();
+      $(scannerComboRecording.inputId).value = combo;
+      $(scannerComboRecording.buttonId).textContent = "Записать нажатие";
+      scannerComboRecording = null;
+      return true;
+    }
+    function shouldBlockBrowserShortcut(e) {
+      if (isFunctionKey(e)) return true;
+      const key = String(e.key || "").toLowerCase();
+      const code = String(e.code || "");
+
+      if (key === "tab" || key === "escape" || key === "f5") return true;
+      if (e.altKey && ["ArrowLeft", "ArrowRight", "Home", "F4"].includes(code)) return true;
+
+      if (e.ctrlKey || e.metaKey) {
+        const blockedCodes = new Set([
+          "KeyR", "KeyW", "KeyT", "KeyN", "KeyL", "KeyP", "KeyS", "KeyF", "KeyG",
+          "KeyO", "KeyJ", "KeyH", "KeyD", "KeyU", "KeyI", "Tab", "Equal", "Minus",
+          "Digit0", "BracketLeft", "BracketRight", "Slash"
+        ]);
+        if (blockedCodes.has(code)) return true;
+        if (key >= "1" && key <= "9") return true; // Ctrl+1..9 tab switch
+      }
+      return false;
+    }
+    function setScannerMode(mode) {
+      scannerMode = mode === "keyboard" ? "keyboard" : "com";
+      setStatus(
+        "s-status",
+        true,
+        scannerMode === "keyboard"
+          ? "Режим: USB Keyboard (HID). Блокируются F-клавиши, Tab/Esc/F5 и типовые Ctrl/Alt/Meta сочетания браузера."
+          : "Режим: COM (VCOM). Чтение идёт через последовательный порт."
+      );
+    }
+    function setScannerUiTab(tab) {
+      scannerUiTab = tab === "hid" ? "hid" : "vcom";
+      $("s-tab-vcom").classList.toggle("active", scannerUiTab === "vcom");
+      $("s-tab-hid").classList.toggle("active", scannerUiTab === "hid");
+      $("s-vcom-block").style.display = scannerUiTab === "vcom" ? "block" : "none";
+      $("s-hid-block").style.display = scannerUiTab === "hid" ? "block" : "none";
+      setScannerMode(scannerUiTab === "hid" ? "keyboard" : "com");
+      refreshComAutoWatchers();
+    }
+    function scannerKeyDownHandler(e) {
+      if (captureScannerCombo(e)) return;
+      if (!isScannerKeyboardModeActive()) return;
+      if (shouldBlockBrowserShortcut(e)) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      const key = e.key || e.code || "";
+      const upper = String(key).toUpperCase();
+      if (upper === "F8") scannerControls.f8 = true;
+      if (upper === "ENTER") scannerControls.cr = true;
+      if (normalizeScannerCombo(formatScannerCombo(e)) === normalizeScannerCombo($("s-gs-combo").value)) scannerControls.customGs = true;
+      if (normalizeScannerCombo(formatScannerCombo(e)) === normalizeScannerCombo($("s-cr-combo").value)) scannerControls.customCr = true;
+      if (e.altKey && /^Numpad[0-9]$/.test(String(e.code || ""))) {
+        scannerAltNumpadBuffer = `${scannerAltNumpadBuffer}${String(key)}`.slice(-3);
+      }
+      renderScannerControls();
+      if (!scannerPressed.has(key)) {
+        scannerPressed.add(key);
+        sendKeyboardEvent("down", key, e.code || "");
+      }
+    }
+    function scannerKeyUpHandler(e) {
+      if (!isScannerKeyboardModeActive()) return;
+      if (shouldBlockBrowserShortcut(e)) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      const key = e.key || e.code || "";
+      if (String(key).toUpperCase() === "ALT") {
+        if (scannerAltNumpadBuffer === "013") {
+          if (normalizeScannerCombo(`Alt + ${scannerAltNumpadBuffer}`) === normalizeScannerCombo($("s-cr-combo").value)) scannerControls.customCr = true;
+          renderScannerControls();
+        }
+        scannerAltNumpadBuffer = "";
+      }
+      scannerPressed.delete(key);
+      sendKeyboardEvent("up", key, e.code || "");
+    }
+
+    async function loadAutoSleepInfo() {
+      const data = await req("/api/autosleep/info");
+      if (!data.ok) return setStatus("a-status", false, data.error);
+      $("a-now").value = data.now;
+      $("a-hour").value = Number(data.default.hour || 0);
+      $("a-minute").value = Number(data.default.minute || 0);
+      applyAutosleepStatus(data.status);
+      setStatus("a-status", true, "Готово");
+    }
+    async function autosleepAction(path, payload) {
+      const data = await req(path, "POST", payload || {});
+      if (!data.ok) return setStatus("a-status", false, data.error);
+      setStatus("a-status", true, data.message || "OK");
+      const info = await req("/api/autosleep/info");
+      if (info.ok) {
+        $("a-now").value = info.now;
+        applyAutosleepStatus(info.status);
+      }
+    }
+
+    function warrantyKindLabel(kind) {
+      return kind === "zip" ? "ЗИП" : "Оборудование";
+    }
+    function renderWarrantyTable(rows) {
+      const tbody = $("w-table");
+      tbody.innerHTML = "";
+      if (!rows.length) {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td colspan="7" style="color:var(--muted)">Ничего не найдено.</td>`;
+        tbody.appendChild(tr);
+      }
+      rows.forEach((r) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${r.id}</td>
+          <td>${warrantyKindLabel(r.kind)}</td>
+          <td>${escapeHtml(r.group_name || "")}</td>
+          <td>${escapeHtml(r.item_name || "")}</td>
+          <td>${Number(r.warranty_months || 0)} мес</td>
+          <td>${escapeHtml(r.notes || "")}</td>
+          <td>${accessState.can_system_control ? `<button data-del="${r.id}">Удалить</button>` : ""}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+      tbody.querySelectorAll("button[data-del]").forEach((btn) => {
+        btn.onclick = async () => {
+          const id = Number(btn.dataset.del || 0);
+          if (!id) return;
+          if (!await uiConfirm("Удалить позицию?")) return;
+          const data = await req("/api/warranty/catalog/delete", "POST", { id });
+          setStatus("w-status", data.ok, data.ok ? data.message : data.error);
+          if (data.ok) await loadWarranty();
+        };
+      });
+    }
+    function warrantyCurrentKind() {
+      return $("w-kind").value || "all";
+    }
+    async function loadWarranty() {
+      const prevGroup = $("w-group").value || "";
+      const prevItem = $("w-item").value || "";
+      const prevMonth = $("w-pm").value || "";
+      const prevYear = $("w-py").value || "";
+
+      const infoData = await req(`/api/warranty/info?kind=${encodeURIComponent(warrantyCurrentKind())}`);
+      if (!infoData.ok) return setStatus("w-status", false, infoData.error);
+      const info = infoData.info || {};
+      warrantyState.groups = infoData.groups || [];
+
+      $("w-group").innerHTML = `<option value="">Все группы</option>` + warrantyState.groups.map(g => `<option>${escapeHtml(g)}</option>`).join("");
+      if (prevGroup && warrantyState.groups.includes(prevGroup)) $("w-group").value = prevGroup;
+
+      if (!$("w-pm").options.length) {
+        $("w-pm").innerHTML = (info.months || []).map(m => `<option value="${m.value}">${m.label}</option>`).join("");
+      }
+      if (!$("w-py").options.length) {
+        $("w-py").innerHTML = (info.years || []).map(y => `<option value="${y}">${y}</option>`).join("");
+      }
+      $("w-pm").value = String(prevMonth || info.default_month || "1");
+      $("w-py").value = String(prevYear || info.default_year || new Date().getFullYear());
+      $("w-new-kind").value = $("w-kind").value === "all" ? "equipment" : $("w-kind").value;
+
+      const q = new URLSearchParams({
+        kind: warrantyCurrentKind(),
+        group: $("w-group").value || "",
+        search: $("w-search").value || "",
+        page: String(warrantyState.page || 1),
+        per_page: String(warrantyState.perPage || 10),
+      });
+      const data = await req(`/api/warranty/catalog?${q.toString()}`);
+      if (!data.ok) return setStatus("w-status", false, data.error);
+      warrantyState.items = data.items || [];
+      warrantyState.catalog = data.catalog || [];
+      warrantyState.page = Number(data.page || 1);
+      warrantyState.pages = Number(data.pages || 1);
+      warrantyState.total = Number(data.total || 0);
+      warrantyState.perPage = Number(data.per_page || 10);
+
+      $("w-item").innerHTML = `<option value="">-- выбери --</option>` + warrantyState.items.map(i => `<option value="${i.id}">${escapeHtml(i.item_name)}</option>`).join("");
+      if (prevItem && warrantyState.items.some(i => String(i.id) === String(prevItem))) {
+        $("w-item").value = prevItem;
+        onWarrantyItemChange();
+      }
+
+      renderWarrantyTable(warrantyState.catalog);
+      $("w-page-info").textContent = `Страница ${warrantyState.page} из ${warrantyState.pages} | Всего: ${warrantyState.total}`;
+      $("w-page-prev").disabled = warrantyState.page <= 1;
+      $("w-page-next").disabled = warrantyState.page >= warrantyState.pages;
+      setStatus("w-status", true, `Показано: ${warrantyState.catalog.length} из ${warrantyState.total} | База: ${info.db_file || ""}`);
+    }
+    function onWarrantyItemChange() {
+      const id = Number($("w-item").value || 0);
+      const row = warrantyState.items.find(x => Number(x.id) === id);
+      if (!row) return;
+      $("w-months").value = Number(row.warranty_months || 12);
+      $("w-new-kind").value = row.kind || "equipment";
+      $("w-new-group").value = row.group_name || "";
+      $("w-new-name").value = row.item_name || "";
+      $("w-new-months").value = Number(row.warranty_months || 12);
+      $("w-new-notes").value = row.notes || "";
+    }
+    async function checkWarranty() {
+      const months = Number($("w-months").value || 0);
+      const payload = {
+        purchase_month: Number($("w-pm").value || 1),
+        purchase_year: Number($("w-py").value || new Date().getFullYear()),
+        warranty_months: months,
+        include_transit: $("w-transit").checked,
+        transit_months: 1,
+      };
+      const data = await req("/api/warranty/check", "POST", payload);
+      if (!data.ok) return setStatus("w-result", false, data.error);
+      const r = data.result;
+      const base = r.message || "";
+      const transit = r.transit_message || "";
+      const text = transit ? `${base}\n${transit}` : base;
+      const el = $("w-result");
+      el.className = "status mono " + ((r.active || r.transit_active) ? "ok" : "err");
+      el.innerHTML = multilineHtml(text);
+    }
+    async function saveWarrantyItem() {
+      const payload = {
+        kind: $("w-new-kind").value,
+        group_name: $("w-new-group").value.trim(),
+        item_name: $("w-new-name").value.trim(),
+        warranty_months: Number($("w-new-months").value || 12),
+        notes: $("w-new-notes").value.trim(),
+      };
+      const data = await req("/api/warranty/catalog/save", "POST", payload);
+      setStatus("w-status", data.ok, data.ok ? data.message : data.error);
+      if (data.ok) {
+        $("w-kind").value = payload.kind;
+        warrantyState.page = 1;
+        await loadWarranty();
+      }
+    }
+
+    function kktCurrentFileId() {
+      return $("k-file").value || "";
+    }
+    async function uploadKktFile(file) {
+      if (!file) return;
+      const name = String(file.name || "").toLowerCase();
+      if (!name.endsWith(".csv")) {
+        setStatus("k-status", false, "Можно загрузить только CSV.");
+        return;
+      }
+      const form = new FormData();
+      form.append("file", file);
+      const data = await req("/api/kkt/upload", "POST", null, form);
+      if (!data.ok) return setStatus("k-status", false, data.error);
+      await loadKktFiles();
+      $("k-file").value = data.file_id;
+      await parseKkt();
+    }
+    async function loadKktFiles() {
+      const data = await req("/api/kkt/files");
+      if (!data.ok) return setStatus("k-status", false, data.error);
+      kktState.files = data.files || [];
+      const prev = $("k-file").value;
+      $("k-file").innerHTML = kktState.files.map(f => `<option value="${escapeHtml(f.id)}">${escapeHtml(f.name)} (${escapeHtml(f.source)})</option>`).join("");
+      if (prev && kktState.files.some(f => f.id === prev)) $("k-file").value = prev;
+      setStatus("k-status", true, `CSV файлов: ${kktState.files.length}`);
+    }
+    function renderKktTable(kind, table) {
+      const head = $("k-head");
+      const body = $("k-body");
+      head.innerHTML = "";
+      body.innerHTML = "";
+      if (!table) {
+        head.innerHTML = "<th>Нет данных</th>";
+        return;
+      }
+      table.headers.forEach((h) => {
+        const th = document.createElement("th");
+        th.textContent = h;
+        head.appendChild(th);
+      });
+      table.rows.forEach((r) => {
+        const tr = document.createElement("tr");
+        r.cells.forEach((c, idx) => {
+          const td = document.createElement("td");
+          td.textContent = c;
+          if (kind !== "info" && r.diff_last && idx === r.cells.length - 1) td.classList.add("diff-cell");
+          tr.appendChild(td);
+        });
+        body.appendChild(tr);
+      });
+    }
+    function renderKktTabs() {
+      const root = $("k-tabs");
+      root.innerHTML = "";
+      if (!kktState.parsed) return;
+      const mk = (key, label, rowCount) => {
+        const b = document.createElement("button");
+        b.className = "subtab" + (kktState.selected === key ? " active" : "");
+        b.textContent = `${label} (${rowCount})`;
+        b.onclick = () => {
+          kktState.selected = key;
+          renderKktTabs();
+          if (key === "info") renderKktTable("info", kktState.parsed.main_info);
+          else {
+            const t = kktState.parsed.tables.find(x => String(x.index) === String(key));
+            renderKktTable("table", t || null);
+          }
+        };
+        root.appendChild(b);
+      };
+      mk("info", "Инфо", kktState.parsed.main_info.row_count || 0);
+      (kktState.parsed.tables || []).forEach((t) => mk(String(t.index), `${t.index}, ${t.name}`, t.row_count || 0));
+    }
+    async function parseKkt() {
+      const fileId = kktCurrentFileId();
+      if (!fileId) return setStatus("k-status", false, "Выберите CSV файл.");
+      const data = await req("/api/kkt/parse", "POST", {
+        file_id: fileId,
+        search: $("k-search").value || "",
+        show_diff: $("k-diff").checked,
+      });
+      if (!data.ok) return setStatus("k-status", false, data.error);
+      kktState.parsed = data.parsed;
+      if (!kktState.selected || (kktState.selected !== "info" && !kktState.parsed.tables.some(t => String(t.index) === String(kktState.selected)))) {
+        kktState.selected = "info";
+      }
+      renderKktTabs();
+      if (kktState.selected === "info") renderKktTable("info", kktState.parsed.main_info);
+      else {
+        const t = kktState.parsed.tables.find(x => String(x.index) === String(kktState.selected));
+        renderKktTable("table", t || null);
+      }
+      $("k-meta").textContent = `Файл: ${data.parsed.file_name} | base.csv: ${data.parsed.base_exists ? "найден" : "не найден"} | папка: ${data.parsed.dirs.root}`;
+      setStatus("k-status", true, `Таблиц: ${(data.parsed.tables || []).length}`);
+    }
+
+    $("d-refresh").onclick = loadDisplay;
+    $("d-connect").onclick = () => displayAction("/api/display/connect", {
+      port: $("d-port").value, baudrate: $("d-baud").value, databits: $("d-db").value,
+      parity: $("d-parity").value, stopbits: $("d-stop").value, encoding: $("d-enc").value
+    });
+    $("d-disconnect").onclick = () => displayAction("/api/display/disconnect");
+    $("d-send").onclick = () => displayAction("/api/display/send", {
+      line1: $("d-line1").value, line2: $("d-line2").value, encoding: $("d-enc").value
+    });
+    $("d-clear").onclick = () => displayAction("/api/display/clear");
+    $("d-scroll-c").onclick = () => displayAction("/api/display/scroll/start", { kind: "cyrillic" });
+    $("d-scroll-k").onclick = () => displayAction("/api/display/scroll/start", { kind: "kazakh" });
+    $("d-scroll-stop").onclick = () => displayAction("/api/display/scroll/stop");
+    $("di-refresh").onclick = loadDisplayInfo;
+    $("dt-prev").onclick = () => displayTestNext(-1);
+    $("dt-next").onclick = () => displayTestNext(1);
+    $("dt-auto").onclick = toggleDisplayTestAuto;
+    $("dt-full").onclick = displayTestFullscreen;
+    $("dt-pattern").onchange = () => drawDisplayPattern(Number($("dt-pattern").value || 0));
+    $("dt-canvas").onclick = () => {
+      if (displayTestInteractiveActive()) displayTestNext(1);
+    };
+    window.addEventListener("resize", () => {
+      if ((currentBigTab === "vfd" && currentSubTab === "display_test") || document.fullscreenElement) {
+        drawDisplayPattern(displayDiag.idx || 0);
+      }
+    });
+    document.addEventListener("fullscreenchange", () => {
+      setTimeout(() => drawDisplayPattern(displayDiag.idx || 0), 80);
+    });
+    window.addEventListener("keydown", displayTestKeyHandler, { capture: true });
+
+    $("p-refresh").onclick = loadPrintersAndImages;
+    $("p-refresh-images").onclick = loadPrintersAndImages;
+    $("p-dither-toggle").onclick = () => { printerDitherEnabled = !printerDitherEnabled; renderPrinterDither(); };
+    $("p-dither-level").oninput = renderPrinterDither;
+    $("p-w").oninput = updatePrinterPreview;
+    $("p-h").oninput = updatePrinterPreview;
+    $("p-upload").onclick = async () => {
+      const f = $("p-file").files[0];
+      if (!f) return setStatus("p-status", false, "Выбери файл.");
+      const form = new FormData();
+      form.append("file", f);
+      const data = await req("/api/printer/upload", "POST", null, form);
+      if (!data.ok) return setStatus("p-status", false, data.error);
+      selectedImage = data.name;
+      setStatus("p-status", true, `Загружено: ${data.name}`);
+      loadPrintersAndImages();
+    };
+    $("p-print-current").onclick = () => {
+      if (!selectedImage) return setStatus("p-status", false, "Выбери изображение.");
+      printerAction("/api/printer/print/current", { ...printOpts(), image_id: selectedImage });
+    };
+    $("p-print-all").onclick = () => printerAction("/api/printer/print/all", printOpts());
+    $("pp-refresh").onclick = loadPdfFiles;
+    $("pp-file").onchange = loadPdfFileInfo;
+    $("pp-page").oninput = updatePdfPreview;
+    ["pp-w", "pp-h", "pp-invert", "pp-dither", "pp-scale"].forEach((id) => {
+      $(id).onchange = updatePdfPreview;
+      $(id).oninput = updatePdfPreview;
+    });
+    $("pp-dither-level").oninput = renderPdfDither;
+    $("pp-scale").oninput = renderPdfDither;
+    async function uploadPdfFile(file) {
+      const f = file;
+      if (!f) return setStatus("p-status", false, "Выбери PDF файл.");
+      if (!String(f.name || "").toLowerCase().endsWith(".pdf")) {
+        return setStatus("p-status", false, "Можно загрузить только PDF.");
+      }
+      const form = new FormData();
+      form.append("file", f);
+      const data = await req("/api/printer/pdf/upload", "POST", null, form);
+      if (!data.ok) return setStatus("p-status", false, data.error);
+      setStatus("p-status", true, `PDF загружен: ${data.file_id}`);
+      await loadPdfFiles();
+      if (data.file_id) $("pp-file").value = data.file_id;
+      await loadPdfFileInfo();
+    }
+    $("pp-upload").onclick = async () => uploadPdfFile($("pp-upload-file").files[0]);
+    $("pp-clear-files").onclick = async () => {
+      if (!await uiConfirm("Удалить все PDF из папки?")) return;
+      const data = await req("/api/printer/pdf/clear-files", "POST", {});
+      if (!data.ok) return setStatus("p-status", false, data.error);
+      setStatus("p-status", true, data.message || "PDF файлы удалены.");
+      await loadPdfFiles();
+    };
+    const ppDrop = $("pp-dropzone");
+    ["dragenter", "dragover"].forEach((evt) => {
+      ppDrop.addEventListener(evt, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        ppDrop.classList.add("active");
+      });
+    });
+    ["dragleave", "drop"].forEach((evt) => {
+      ppDrop.addEventListener(evt, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        ppDrop.classList.remove("active");
+      });
+    });
+    ppDrop.addEventListener("drop", async (e) => {
+      const files = e.dataTransfer?.files;
+      if (!files || !files.length) return;
+      await uploadPdfFile(files[0]);
+    });
+    $("pp-print-page").onclick = () => pdfAction("/api/printer/pdf/print/page", pdfPrintOpts());
+    $("pp-print-all").onclick = () => {
+      const opts = pdfPrintOpts();
+      const first_page = Number($("pp-from").value || 0);
+      const last_page = Number($("pp-to").value || 0);
+      pdfAction("/api/printer/pdf/print/all", { ...opts, first_page, last_page });
+    };
+    $("p-test-enc").onclick = () => printerAction("/api/printer/print/text/test-encodings", {
+      printer: $("p-text-printer").value,
+      text: $("p-text").value,
+      encodings: ["866", "1252", "1251", "utf-8", "cp1251", "koi8-r", "iso-8859-5"],
+      left_margin_mm: Number($("p-lm").value || 3),
+      top_margin_mm: Number($("p-tm").value || 1),
+      line_spacing_mm: Number($("p-ls").value || 1),
+      font_size: Number($("p-fs").value || 30),
+    });
+    $("p-compare-enc").onclick = () => printerAction("/api/printer/print/text/compare-encodings", {
+      printer: $("p-text-printer").value,
+      text: $("p-text").value,
+      encodings: ["866", "1252", "1251", "utf-8", "cp1251", "koi8-r", "iso-8859-5"],
+      left_margin_mm: Number($("p-lm").value || 3),
+      top_margin_mm: Number($("p-tm").value || 1),
+      line_spacing_mm: Number($("p-ls").value || 1),
+      font_size: Number($("p-fs").value || 30),
+    });
+    $("p-print-text").onclick = () => printerAction("/api/printer/print/text", {
+      printer: $("p-text-printer").value,
+      text: $("p-text").value,
+      copies: Number($("p-copies").value || 1),
+      encoding: $("p-text-enc").value,
+      left_margin_mm: Number($("p-lm").value || 3),
+      top_margin_mm: Number($("p-tm").value || 1),
+      line_spacing_mm: Number($("p-ls").value || 1),
+      font_size: Number($("p-fs").value || 30),
+    });
+
+    $("s-refresh").onclick = loadScanner;
+    $("s-connect").onclick = () => scannerAction("/api/scanner/connect", {
+      port: $("s-port").value,
+      baudrate: $("s-baud").value,
+      databits: $("s-db").value,
+      parity: $("s-parity").value,
+      stopbits: $("s-stop").value
+    });
+    $("s-disconnect").onclick = () => scannerAction("/api/scanner/disconnect");
+    $("s-clear").onclick = async () => {
+      const data = await req("/api/scanner/stream/clear", "POST", {});
+      if (!data.ok) return setStatus("s-status", false, data.error);
+      $("s-stream").innerHTML = "";
+      $("s-stream-dec").textContent = "";
+      $("s-stream-hex").textContent = "";
+      resetScannerControls();
+      scannerScrollPauseUntil = 0;
+      $("s-clear").blur();
+      $("s-stream").focus({ preventScroll: true });
+    };
+    $("s-invert-images").onclick = () => {
+      scannerPreviewInverted = !scannerPreviewInverted;
+      renderScannerImageInversion();
+    };
+    $("s-dm-insert-gs").onclick = insertScannerDataMatrixGs;
+    $("s-dm-invert").onchange = refreshScannerDataMatrix;
+    $("s-dm-style").onchange = () => { renderScannerDataMatrixStyleControls(); refreshScannerDataMatrix(); };
+    $("s-dm-dot-scale").oninput = () => { renderScannerDataMatrixStyleControls(); refreshScannerDataMatrix(); };
+    $("s-dm-text").oninput = () => {
+      clearTimeout(window.scannerDataMatrixTimer);
+      window.scannerDataMatrixTimer = setTimeout(refreshScannerDataMatrix, 250);
+    };
+    function beginScannerComboCapture(inputId, buttonId) {
+      scannerComboRecording = { inputId, buttonId };
+      $(buttonId).textContent = "Нажмите комбинацию...";
+    }
+    $("s-gs-combo-capture").onclick = () => {
+      beginScannerComboCapture("s-gs-combo", "s-gs-combo-capture");
+    };
+    $("s-cr-combo-capture").onclick = () => {
+      beginScannerComboCapture("s-cr-combo", "s-cr-combo-capture");
+    };
+    $("s-auto-clear").onchange = saveScannerAutoClear;
+    $("s-auto-clear-seconds").onchange = saveScannerAutoClear;
+    ["s-stream", "s-stream-dec", "s-stream-hex"].forEach((id) => $(id).addEventListener("scroll", () => {
+      const el = $(id);
+      syncScannerStreamScroll(el);
+      const nearBottom = (el.scrollHeight - el.scrollTop - el.clientHeight) < 20;
+      if (nearBottom) {
+        scannerScrollPauseUntil = 0;
+      } else {
+        scannerScrollPauseUntil = Date.now() + SCANNER_SCROLL_PAUSE_MS;
+      }
+    }));
+    $("s-tab-vcom").onclick = () => setScannerUiTab("vcom");
+    $("s-tab-hid").onclick = () => setScannerUiTab("hid");
+    $("scfg-upload").onclick = async () => uploadScannerConfigFile($("scfg-file").files[0]);
+    $("scfg-paste").onclick = async () => pasteImageFromClipboardApi();
+    $("scfg-fs-overlay").addEventListener("click", async () => {
+      $("scfg-fs-overlay").style.display = "none";
+      if (document.fullscreenElement) {
+        try { await document.exitFullscreen(); } catch (e) {}
+      }
+    });
+    document.addEventListener("keydown", async (e) => {
+      if (e.key !== "Escape") return;
+      if ($("scfg-fs-overlay").style.display === "none") return;
+      $("scfg-fs-overlay").style.display = "none";
+      if (document.fullscreenElement) {
+        try { await document.exitFullscreen(); } catch (err) {}
+      }
+    });
+    const scfgDrop = $("scfg-dropzone");
+    scfgDrop.addEventListener("click", () => scfgDrop.focus());
+    ["dragenter", "dragover"].forEach((evt) => {
+      scfgDrop.addEventListener(evt, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        scfgDrop.classList.add("active");
+      });
+    });
+    ["dragleave", "drop"].forEach((evt) => {
+      scfgDrop.addEventListener(evt, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        scfgDrop.classList.remove("active");
+      });
+    });
+    scfgDrop.addEventListener("drop", async (e) => {
+      const files = e.dataTransfer?.files;
+      if (!files || !files.length) return;
+      await uploadScannerConfigFile(files[0]);
+    });
+    scfgDrop.addEventListener("paste", async (e) => {
+      const file = imageFileFromClipboardEvent(e);
+      if (!file) return;
+      e.preventDefault();
+      await uploadScannerConfigFile(file);
+    });
+    window.addEventListener("paste", async (e) => {
+      const active = document.querySelector(".section.active")?.id || "";
+      if (active !== "scanner-config") return;
+      const file = imageFileFromClipboardEvent(e);
+      if (!file) return;
+      e.preventDefault();
+      await uploadScannerConfigFile(file);
+    }, { capture: true });
+
+    $("a-set-timer").onclick = () => autosleepAction("/api/autosleep/set-timer", {
+      hours: Number($("a-hours").value || 0),
+      minutes: Number($("a-minutes").value || 0),
+    });
+    $("a-set-time").onclick = () => autosleepAction("/api/autosleep/set-time", {
+      hour: Number($("a-hour").value || 0),
+      minute: Number($("a-minute").value || 0),
+    });
+    $("a-cancel").onclick = () => autosleepAction("/api/autosleep/cancel", {});
+    document.querySelectorAll(".a-preset").forEach((btn) => {
+      btn.onclick = () => {
+        $("a-hours").value = btn.dataset.h;
+        $("a-minutes").value = btn.dataset.m;
+      };
+    });
+
+
+    $("w-refresh").onclick = loadWarranty;
+    $("w-check").onclick = checkWarranty;
+    $("w-save").onclick = saveWarrantyItem;
+    $("w-item").onchange = onWarrantyItemChange;
+    $("w-kind").onchange = async () => {
+      warrantyState.page = 1;
+      $("w-group").value = "";
+      $("w-item").value = "";
+      await loadWarranty();
+    };
+    $("w-group").onchange = async () => {
+      warrantyState.page = 1;
+      await loadWarranty();
+    };
+    $("w-search").oninput = () => {
+      clearTimeout(window.__warrantySearchDebounce);
+      window.__warrantySearchDebounce = setTimeout(() => {
+        warrantyState.page = 1;
+        loadWarranty();
+      }, 180);
+    };
+    $("w-page-prev").onclick = async () => {
+      if (warrantyState.page <= 1) return;
+      warrantyState.page -= 1;
+      await loadWarranty();
+    };
+    $("w-page-next").onclick = async () => {
+      if (warrantyState.page >= warrantyState.pages) return;
+      warrantyState.page += 1;
+      await loadWarranty();
+    };
+
+    $("k-refresh").onclick = loadKktFiles;
+    $("k-load").onclick = parseKkt;
+    $("k-clear").onclick = async () => {
+      if (!await uiConfirm("Удалить все CSV из папок defaults/uploads? base.csv останется.")) return;
+      const data = await req("/api/kkt/clear-files", "POST", {});
+      if (!data.ok) return setStatus("k-status", false, data.error);
+      await loadKktFiles();
+      const base = (kktState.files || []).find(f => f.id === "base:base.csv");
+      if (base) {
+        $("k-file").value = base.id;
+        await parseKkt();
+      } else {
+        $("k-head").innerHTML = "";
+        $("k-body").innerHTML = "";
+        $("k-tabs").innerHTML = "";
+        $("k-meta").textContent = "";
+      }
+      setStatus("k-status", true, data.message || "CSV папка очищена.");
+    };
+    $("k-diff").onchange = parseKkt;
+    $("k-search").oninput = () => {
+      clearTimeout(window.__kktSearchDebounce);
+      window.__kktSearchDebounce = setTimeout(parseKkt, 180);
+    };
+    $("k-upload-btn").onclick = async () => {
+      const f = $("k-upload-file").files[0];
+      if (!f) return setStatus("k-status", false, "Выберите CSV файл для загрузки.");
+      await uploadKktFile(f);
+    };
+    const kDrop = $("k-dropzone");
+    ["dragenter", "dragover"].forEach((evt) => {
+      kDrop.addEventListener(evt, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        kDrop.classList.add("active");
+      });
+    });
+    ["dragleave", "drop"].forEach((evt) => {
+      kDrop.addEventListener(evt, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        kDrop.classList.remove("active");
+      });
+    });
+    kDrop.addEventListener("drop", async (e) => {
+      const files = e.dataTransfer?.files;
+      if (!files || !files.length) return;
+      await uploadKktFile(files[0]);
+    });
+
+    $("tab-help-btn").onclick = showCurrentTabHelp;
+
+    $("sw-refresh").onclick = loadSeaWar;
+    $("sw-generate").onclick = async () => {
+      const data = await req("/api/seawar/generate", "POST", seaWarOptions());
+      if (!data.ok) return setStatus("sw-status", false, data.error);
+      await refreshSeaWarPreview();
+      setStatus("sw-status", true, data.message || "Корабли сгенерированы");
+    };
+    $("sw-toggle-ships").onclick = async () => {
+      seaWarShowShips = !seaWarShowShips;
+      await refreshSeaWarPreview();
+    };
+    $("sw-print").onclick = async () => {
+      const data = await req("/api/seawar/print", "POST", { ...seaWarOptions(), regenerate_before_print: true });
+      setStatus("sw-status", data.ok, data.ok ? (data.message || "OK") : data.error);
+      if (accessState.restricted_remote) {
+        await refreshAccessInfo();
+      }
+    };
+    $("sw-mode-toggle").onclick = async () => {
+      seaWarMode = seaWarMode === "outline" ? "dithering" : "outline";
+      renderSeaWarMode();
+      await refreshSeaWarPreview();
+    };
+    ["sw-w", "sw-h", "sw-grid", "sw-check"].forEach((id) => {
+      $(id).oninput = refreshSeaWarPreview;
+      $(id).onchange = refreshSeaWarPreview;
+    });
+
+    $("gm-big").onchange = () => {
+      const big = $("gm-big").value;
+      const topBtn = document.querySelector(`.top-tab[data-big="${big}"]`);
+      if (topBtn) topBtn.click();
+    };
+    $("gm-sub").onchange = () => {
+      const sub = $("gm-sub").value;
+      activateSubTab(sub);
+    };
+    window.addEventListener("resize", () => {
+      updateGuestMobileNav();
+      updateGuestMobileUxClass();
+    });
+
+    $("sys-stop").onclick = async () => {
+      if (!await uiConfirm("Остановить сервер, все подключения и tray?")) return;
+      localStorage.setItem("mth_shutdown_expected", "1");
+      showServerStoppedOverlay("ПОТРАЧЕНО", "wasted");
+      try {
+        await req("/api/system/shutdown", "POST", {});
+      } catch (_e) {}
+    };
+    $("sys-lan-toggle").onclick = async () => {
+      const next = !sysExternalAccess;
+      const text = next
+        ? "Включить доступ извне (LAN)? Сервер будет перезапущен."
+        : "Выключить доступ извне (LAN)? Сервер будет перезапущен.";
+      if (!await uiConfirm(text, "LAN доступ")) return;
+      const data = await req("/api/system/external-access", "POST", { enabled: next });
+      if (!data.ok) return await uiAlert(data.error || "Не удалось переключить LAN-доступ.", "Ошибка");
+      await uiAlert(data.message || "Сервер перезапускается...", "LAN доступ");
+      setTimeout(() => { window.location.reload(); }, 1200);
+    };
+    $("sys-com-disconnect-all").onclick = async () => {
+      const data = await req("/api/system/com/disconnect-all", "POST", {});
+      if (!data.ok) return await uiAlert(data.error || "Не удалось отцепить COM.", "Ошибка");
+      cancelComAuto("display");
+      cancelComAuto("scanner");
+      setStatus("d-status", true, "VFD COM отключен.");
+      setStatus("s-status", true, "Scanner COM отключен.");
+      await uiAlert(data.message || "COM отключены.", "Готово");
+    };
+
+    window.addEventListener("keydown", scannerKeyDownHandler, { capture: true });
+    window.addEventListener("keyup", scannerKeyUpHandler, { capture: true });
+    $("server-stopped-reload").onclick = () => { window.location.reload(); };
+
+    async function initApp() {
+      await refreshAccessInfo();
+      scheduleRandomButtonShine("sys-com-disconnect-all");
+      scheduleRandomButtonShine("sys-stop");
+      $("p-text").value = "я год служил на космодроме\n  и лично видел как летит\n ракета стартовав внезапно\nпод общий возглас бл##ь куда";
+      tabInit();
+      renderPrinterDither();
+      renderPdfDither();
+      renderScannerControls();
+      renderScannerImageInversion();
+      loadDisplay();
+      loadDisplayInfo();
+      initDisplayTest();
+      loadPrintersAndImages();
+      loadPdfFiles();
+      loadScanner();
+      loadScannerAutoClear();
+      renderScannerDataMatrixStyleControls();
+      refreshScannerDataMatrix();
+      loadScannerConfigs();
+      setScannerUiTab("vcom");
+      loadSeaWar();
+      loadKktFiles().then(() => { if ($("k-file").value) parseKkt(); });
+      if (accessState.can_autosleep) {
+        loadAutoSleepInfo();
+      }
+      loadWarranty();
+      refreshComAutoWatchers();
+    }
+    initApp();
+    setInterval(checkServerHealthUi, 2000);
+    setTimeout(checkServerHealthUi, 1200);
+    setInterval(loadScannerStream, 600);
+    setInterval(async () => {
+      if (accessState.can_autosleep) {
+        const d = await req("/api/autosleep/info");
+        if (d.ok) {
+          $("a-now").value = d.now;
+          applyAutosleepStatus(d.status);
+        }
+      }
+    }, 1000);
+    setInterval(() => {
+      if (shutdownRemainingSeconds > 0) {
+        shutdownRemainingSeconds -= 1;
+        renderCountdown();
+      }
+      if (remotePrintCooldownSeconds > 0) {
+        remotePrintCooldownSeconds -= 1;
+        renderRemotePrintCooldown();
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
+
+

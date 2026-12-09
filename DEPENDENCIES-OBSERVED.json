@@ -1,0 +1,363 @@
+{
+  "environment": "Python 3.13.12; actual build environment referenced by PyInstaller Analysis TOCs; no local paths published",
+  "distributions": [
+    {
+      "name": "Flask",
+      "version": "3.1.3",
+      "licenseExpression": "BSD-3-Clause",
+      "projectUrls": [
+        "Changes, https://flask.palletsprojects.com/page/changes/",
+        "Chat, https://discord.gg/pallets",
+        "Documentation, https://flask.palletsprojects.com/",
+        "Donate, https://palletsprojects.com/donate",
+        "Source, https://github.com/pallets/flask/"
+      ],
+      "noticeFiles": [
+        "third-party-licenses/flask/flask-3.1.3.dist-info/licenses/LICENSE.txt"
+      ]
+    },
+    {
+      "name": "Werkzeug",
+      "version": "3.1.8",
+      "licenseExpression": "BSD-3-Clause",
+      "projectUrls": [
+        "Changes, https://werkzeug.palletsprojects.com/page/changes/",
+        "Chat, https://discord.gg/pallets",
+        "Documentation, https://werkzeug.palletsprojects.com/",
+        "Donate, https://palletsprojects.com/donate",
+        "Source, https://github.com/pallets/werkzeug/"
+      ],
+      "noticeFiles": [
+        "third-party-licenses/werkzeug/werkzeug-3.1.8.dist-info/licenses/LICENSE.txt"
+      ]
+    },
+    {
+      "name": "click",
+      "version": "8.3.2",
+      "licenseExpression": "BSD-3-Clause",
+      "projectUrls": [
+        "Changes, https://click.palletsprojects.com/page/changes/",
+        "Chat, https://discord.gg/pallets",
+        "Documentation, https://click.palletsprojects.com/",
+        "Donate, https://palletsprojects.com/donate",
+        "Source, https://github.com/pallets/click/"
+      ],
+      "noticeFiles": [
+        "third-party-licenses/click/click-8.3.2.dist-info/licenses/LICENSE.txt"
+      ]
+    },
+    {
+      "name": "itsdangerous",
+      "version": "2.2.0",
+      "licenseExpression": null,
+      "projectUrls": [
+        "Changes, https://itsdangerous.palletsprojects.com/changes/",
+        "Chat, https://discord.gg/pallets",
+        "Documentation, https://itsdangerous.palletsprojects.com/",
+        "Donate, https://palletsprojects.com/donate",
+        "Source, https://github.com/pallets/itsdangerous/"
+      ],
+      "noticeFiles": [
+        "third-party-licenses/itsdangerous/itsdangerous-2.2.0.dist-info/LICENSE.txt"
+      ]
+    },
+    {
+      "name": "Jinja2",
+      "version": "3.1.6",
+      "licenseExpression": null,
+      "projectUrls": [
+        "Changes, https://jinja.palletsprojects.com/changes/",
+        "Chat, https://discord.gg/pallets",
+        "Documentation, https://jinja.palletsprojects.com/",
+        "Donate, https://palletsprojects.com/donate",
+        "Source, https://github.com/pallets/jinja/"
+      ],
+      "noticeFiles": [
+        "third-party-licenses/jinja2/jinja2-3.1.6.dist-info/licenses/LICENSE.txt"
+      ]
+    },
+    {
+      "name": "MarkupSafe",
+      "version": "3.0.3",
+      "licenseExpression": "BSD-3-Clause",
+      "projectUrls": [
+        "Donate, https://palletsprojects.com/donate",
+        "Documentation, https://markupsafe.palletsprojects.com/",
+        "Changes, https://markupsafe.palletsprojects.com/page/changes/",
+        "Source, https://github.com/pallets/markupsafe/",
+        "Chat, https://discord.gg/pallets"
+      ],
+      "noticeFiles": [
+        "third-party-licenses/markupsafe/markupsafe-3.0.3.dist-info/licenses/LICENSE.txt"
+      ]
+    },
+    {
+      "name": "blinker",
+      "version": "1.9.0",
+      "licenseExpression": null,
+      "projectUrls": [
+        "Chat, https://discord.gg/pallets",
+        "Documentation, https://blinker.readthedocs.io",
+        "Source, https://github.com/pallets-eco/blinker/"
+      ],
+      "noticeFiles": [
+        "third-party-licenses/blinker/blinker-1.9.0.dist-info/LICENSE.txt"
+      ]
+    },
+    {
+      "name": "pillow",
+      "version": "12.3.0",
+      "licenseExpression": "MIT-CMU",
+      "projectUrls": [
+        "Release notes, https://pillow.readthedocs.io/en/stable/releasenotes/index.html",
+        "Changelog, https://github.com/python-pillow/Pillow/releases",
+        "Documentation, https://pillow.readthedocs.io",
+        "Funding, https://tidelift.com/subscription/pkg/pypi-pillow?utm_source=pypi-pillow&utm_medium=pypi",
+        "Homepage, https://python-pillow.github.io",
+        "Mastodon, https://fosstodon.org/@pillow",
+        "Source, https://github.com/python-pillow/Pillow"
+      ],
+      "noticeFiles": [
+        "third-party-licenses/pillow/pillow-12.3.0.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "pypdfium2",
+      "version": "5.7.0",
+      "licenseExpression": "BSD-3-Clause, Apache-2.0, dependency licenses",
+      "projectUrls": [
+        "Source, https://github.com/pypdfium2-team/pypdfium2",
+        "Tracker, https://github.com/pypdfium2-team/pypdfium2/issues",
+        "Documentation, https://pypdfium2.readthedocs.io",
+        "Changelog, https://pypdfium2.readthedocs.io/en/stable/changelog.html"
+      ],
+      "noticeFiles": [
+        "third-party-licenses/pypdfium2/pypdfium2-5.7.0.dist-info/licenses/LICENSES/Apache-2.0.txt",
+        "third-party-licenses/pypdfium2/pypdfium2-5.7.0.dist-info/licenses/LICENSES/BSD-3-Clause.txt",
+        "third-party-licenses/pypdfium2/pypdfium2-5.7.0.dist-info/licenses/LICENSES/CC-BY-4.0.txt",
+        "third-party-licenses/pypdfium2/pypdfium2-5.7.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/abseil.txt",
+        "third-party-licenses/pypdfium2/pypdfium2-5.7.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/agg23.txt",
+        "third-party-licenses/pypdfium2/pypdfium2-5.7.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/fast_float.txt",
+        "third-party-licenses/pypdfium2/pypdfium2-5.7.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/freetype.txt",
+        "third-party-licenses/pypdfium2/pypdfium2-5.7.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/icu.txt",
+        "third-party-licenses/pypdfium2/pypdfium2-5.7.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/lcms.txt",
+        "third-party-licenses/pypdfium2/pypdfium2-5.7.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libjpeg_turbo.ijg",
+        "third-party-licenses/pypdfium2/pypdfium2-5.7.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libjpeg_turbo.md",
+        "third-party-licenses/pypdfium2/pypdfium2-5.7.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libopenjpeg.txt",
+        "third-party-licenses/pypdfium2/pypdfium2-5.7.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libpng.txt",
+        "third-party-licenses/pypdfium2/pypdfium2-5.7.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/libtiff.txt",
+        "third-party-licenses/pypdfium2/pypdfium2-5.7.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/llvm-libc.txt",
+        "third-party-licenses/pypdfium2/pypdfium2-5.7.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/pdfium-binaries.txt",
+        "third-party-licenses/pypdfium2/pypdfium2-5.7.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/pdfium.txt",
+        "third-party-licenses/pypdfium2/pypdfium2-5.7.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/simdutf.txt",
+        "third-party-licenses/pypdfium2/pypdfium2-5.7.0.dist-info/licenses/data/windows_x64/BUILD_LICENSES/zlib.txt"
+      ]
+    },
+    {
+      "name": "pyserial",
+      "version": "3.5",
+      "licenseExpression": "BSD",
+      "projectUrls": [],
+      "noticeFiles": []
+    },
+    {
+      "name": "pystray",
+      "version": "0.19.5",
+      "licenseExpression": "LGPLv3",
+      "projectUrls": [],
+      "noticeFiles": [
+        "third-party-licenses/pystray/pystray-0.19.5.dist-info/COPYING",
+        "third-party-licenses/pystray/pystray-0.19.5.dist-info/COPYING.LGPL"
+      ]
+    },
+    {
+      "name": "pyStrich",
+      "version": "0.19",
+      "licenseExpression": "Apache-2.0",
+      "projectUrls": [
+        "Homepage, https://github.com/mmulqueen/pyStrich",
+        "Repository, https://github.com/mmulqueen/pyStrich",
+        "Documentation, https://www.method-b.uk/pyStrich/docs/"
+      ],
+      "noticeFiles": [
+        "third-party-licenses/pystrich/pystrich-0.19.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "pywin32",
+      "version": "311",
+      "licenseExpression": "PSF",
+      "projectUrls": [
+        "Homepage, https://github.com/mhammond/pywin32",
+        "Changes, https://github.com/mhammond/pywin32/blob/main/CHANGES.txt",
+        "Docs, https://mhammond.github.io/pywin32/",
+        "Bugs, https://github.com/mhammond/pywin32/issues",
+        "Support Requests, https://github.com/mhammond/pywin32/discussions",
+        "Mailing List, https://mail.python.org/mailman/listinfo/python-win32"
+      ],
+      "noticeFiles": [
+        "third-party-licenses/pywin32/adodbapi/license.txt",
+        "third-party-licenses/pywin32/pythonwin/license.txt",
+        "third-party-licenses/pywin32/win32/license.txt",
+        "third-party-licenses/pywin32/win32com/License.txt"
+      ]
+    },
+    {
+      "name": "PySide6",
+      "version": "6.11.0",
+      "licenseExpression": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only",
+      "projectUrls": [
+        "Homepage, https://pyside.org",
+        "Documentation, https://doc.qt.io/qtforpython",
+        "Repository, https://code.qt.io/cgit/pyside/pyside-setup.git/",
+        "Changelog, https://code.qt.io/cgit/pyside/pyside-setup.git/tree/doc/changelogs",
+        "Tracker, https://qt-project.atlassian.net/browse/PYSIDE"
+      ],
+      "noticeFiles": [
+        "third-party-licenses/pyside6/pyside6-6.11.0.dist-info/licenses/LicenseRef-Qt-Commercial.txt"
+      ]
+    },
+    {
+      "name": "PySide6_Essentials",
+      "version": "6.11.0",
+      "licenseExpression": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only",
+      "projectUrls": [
+        "Homepage, https://pyside.org",
+        "Documentation, https://doc.qt.io/qtforpython",
+        "Repository, https://code.qt.io/cgit/pyside/pyside-setup.git/",
+        "Changelog, https://code.qt.io/cgit/pyside/pyside-setup.git/tree/doc/changelogs",
+        "Tracker, https://qt-project.atlassian.net/browse/PYSIDE"
+      ],
+      "noticeFiles": [
+        "third-party-licenses/pyside6_essentials/pyside6_essentials-6.11.0.dist-info/licenses/LicenseRef-Qt-Commercial.txt"
+      ]
+    },
+    {
+      "name": "PySide6_Addons",
+      "version": "6.11.0",
+      "licenseExpression": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only",
+      "projectUrls": [
+        "Homepage, https://pyside.org",
+        "Documentation, https://doc.qt.io/qtforpython",
+        "Repository, https://code.qt.io/cgit/pyside/pyside-setup.git/",
+        "Changelog, https://code.qt.io/cgit/pyside/pyside-setup.git/tree/doc/changelogs",
+        "Tracker, https://qt-project.atlassian.net/browse/PYSIDE"
+      ],
+      "noticeFiles": [
+        "third-party-licenses/pyside6_addons/pyside6_addons-6.11.0.dist-info/licenses/LicenseRef-Qt-Commercial.txt"
+      ]
+    },
+    {
+      "name": "shiboken6",
+      "version": "6.11.0",
+      "licenseExpression": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only",
+      "projectUrls": [
+        "Homepage, https://pyside.org",
+        "Documentation, https://doc.qt.io/qtforpython",
+        "Repository, https://code.qt.io/cgit/pyside/pyside-setup.git/",
+        "Changelog, https://code.qt.io/cgit/pyside/pyside-setup.git/tree/doc/changelogs",
+        "Tracker, https://qt-project.atlassian.net/browse/PYSIDE"
+      ],
+      "noticeFiles": [
+        "third-party-licenses/shiboken6/shiboken6-6.11.0.dist-info/licenses/LicenseRef-Qt-Commercial.txt"
+      ]
+    },
+    {
+      "name": "pyinstaller",
+      "version": "6.19.0",
+      "licenseExpression": "GPLv2-or-later with a special exception which allows to use PyInstaller to build and distribute non-free programs (including commercial ones)",
+      "projectUrls": [
+        "Homepage, https://pyinstaller.org",
+        "Documentation, https://pyinstaller.org",
+        "Source Code, https://github.com/pyinstaller/pyinstaller",
+        "Release Notes, https://pyinstaller.org/en/stable/CHANGES.html"
+      ],
+      "noticeFiles": [
+        "third-party-licenses/pyinstaller/pyinstaller-6.19.0.dist-info/licenses/COPYING.txt"
+      ]
+    },
+    {
+      "name": "setuptools",
+      "version": "82.0.1",
+      "licenseExpression": "MIT",
+      "projectUrls": [
+        "Source, https://github.com/pypa/setuptools",
+        "Documentation, https://setuptools.pypa.io/",
+        "Changelog, https://setuptools.pypa.io/en/stable/history.html"
+      ],
+      "noticeFiles": [
+        "third-party-licenses/setuptools/setuptools-82.0.1.dist-info/licenses/LICENSE",
+        "third-party-licenses/setuptools/setuptools/_vendor/autocommand-2.2.2.dist-info/LICENSE",
+        "third-party-licenses/setuptools/setuptools/_vendor/backports.tarfile-1.2.0.dist-info/LICENSE",
+        "third-party-licenses/setuptools/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/licenses/LICENSE",
+        "third-party-licenses/setuptools/setuptools/_vendor/jaraco.text-4.0.0.dist-info/LICENSE",
+        "third-party-licenses/setuptools/setuptools/_vendor/jaraco_context-6.1.0.dist-info/licenses/LICENSE",
+        "third-party-licenses/setuptools/setuptools/_vendor/jaraco_functools-4.4.0.dist-info/licenses/LICENSE",
+        "third-party-licenses/setuptools/setuptools/_vendor/more_itertools-10.8.0.dist-info/licenses/LICENSE",
+        "third-party-licenses/setuptools/setuptools/_vendor/packaging-26.0.dist-info/licenses/LICENSE",
+        "third-party-licenses/setuptools/setuptools/_vendor/packaging-26.0.dist-info/licenses/LICENSE.APACHE",
+        "third-party-licenses/setuptools/setuptools/_vendor/packaging-26.0.dist-info/licenses/LICENSE.BSD",
+        "third-party-licenses/setuptools/setuptools/_vendor/packaging/licenses/__init__.py",
+        "third-party-licenses/setuptools/setuptools/_vendor/packaging/licenses/_spdx.py",
+        "third-party-licenses/setuptools/setuptools/_vendor/platformdirs-4.4.0.dist-info/licenses/LICENSE",
+        "third-party-licenses/setuptools/setuptools/_vendor/tomli-2.4.0.dist-info/licenses/LICENSE",
+        "third-party-licenses/setuptools/setuptools/_vendor/wheel-0.46.3.dist-info/licenses/LICENSE.txt",
+        "third-party-licenses/setuptools/setuptools/_vendor/zipp-3.23.0.dist-info/licenses/LICENSE",
+        "third-party-licenses/setuptools/setuptools/config/NOTICE",
+        "third-party-licenses/setuptools/setuptools/config/_validate_pyproject/NOTICE"
+      ]
+    },
+    {
+      "name": "packaging",
+      "version": "26.0",
+      "licenseExpression": "Apache-2.0 OR BSD-2-Clause",
+      "projectUrls": [
+        "Documentation, https://packaging.pypa.io/",
+        "Source, https://github.com/pypa/packaging"
+      ],
+      "noticeFiles": [
+        "third-party-licenses/packaging/packaging-26.0.dist-info/licenses/LICENSE",
+        "third-party-licenses/packaging/packaging-26.0.dist-info/licenses/LICENSE.APACHE",
+        "third-party-licenses/packaging/packaging-26.0.dist-info/licenses/LICENSE.BSD",
+        "third-party-licenses/packaging/packaging/licenses/__init__.py",
+        "third-party-licenses/packaging/packaging/licenses/_spdx.py"
+      ]
+    },
+    {
+      "name": "colorama",
+      "version": "0.4.6",
+      "licenseExpression": null,
+      "projectUrls": [
+        "Homepage, https://github.com/tartley/colorama"
+      ],
+      "noticeFiles": [
+        "third-party-licenses/colorama/colorama-0.4.6.dist-info/licenses/LICENSE.txt"
+      ]
+    },
+    {
+      "name": "six",
+      "version": "1.17.0",
+      "licenseExpression": "MIT",
+      "projectUrls": [],
+      "noticeFiles": [
+        "third-party-licenses/six/six-1.17.0.dist-info/LICENSE"
+      ]
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "licenseExpression": "PSF-2.0",
+      "projectUrls": [
+        "Bug Tracker, https://github.com/python/typing_extensions/issues",
+        "Changes, https://github.com/python/typing_extensions/blob/main/CHANGELOG.md",
+        "Documentation, https://typing-extensions.readthedocs.io/",
+        "Home, https://github.com/python/typing_extensions",
+        "Q & A, https://github.com/python/typing/discussions",
+        "Repository, https://github.com/python/typing_extensions"
+      ],
+      "noticeFiles": [
+        "third-party-licenses/typing_extensions/typing_extensions-4.16.0.dist-info/licenses/LICENSE"
+      ]
+    }
+  ]
+}
