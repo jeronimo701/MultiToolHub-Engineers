@@ -1,12 +1,16 @@
+![MultiTool Hub Engineers](docs/banner.svg)
+
 # MultiTool Hub Engineers
 
-**Сервисные инструменты для принтеров, сканеров и дисплеев в одном окне.** Windows x64 · версия **1.0.1** · Hub и Connect в одном комплекте.
+[**Скачать последнюю версию**](https://github.com/jeronimo701/MultiToolHub-Engineers/releases/latest) · [Все выпуски](https://github.com/jeronimo701/MultiToolHub-Engineers/releases)
 
-[**Скачать portable ZIP**](https://github.com/jeronimo701/MultiToolHub-Engineers/releases/download/v1.0.1/MultiToolHub-Engineers-1.0.1-Portable.zip) · [**Скачать установщик**](https://github.com/jeronimo701/MultiToolHub-Engineers/releases/download/v1.0.1/MultiToolHub_Engineers_Setup_1.0.1.exe) · [Все релизы](https://github.com/jeronimo701/MultiToolHub-Engineers/releases) · [История изменений](CHANGELOG.md)
+**Сервисные инструменты для принтеров, сканеров и дисплеев в одном окне.** Windows x64 · версия **1.0.1** · Hub и Connect в одном комплекте.
 
 Для готовых сборок Python устанавливать не нужно. Hub запускается на компьютере с подключённым оборудованием и открывает интерфейс в браузере.
 
 ![Печать изображений и предпросмотр](docs/screenshots/hub-printers.png)
+
+В [последнем выпуске](https://github.com/jeronimo701/MultiToolHub-Engineers/releases/latest) доступны **portable ZIP** и **установщик EXE**: выбирайте удобный формат.
 
 ## Что умеет
 

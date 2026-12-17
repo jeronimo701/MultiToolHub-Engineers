@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="280" viewBox="0 0 1200 280" role="img" aria-label="MultiTool Hub Engineers">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#151e30"/><stop offset="1" stop-color="#22253c"/></linearGradient></defs>
+<rect width="1200" height="280" rx="22" fill="url(#bg)"/>
+<circle cx="1130" cy="30" r="160" fill="#6fcec4" opacity=".07"/><circle cx="1110" cy="230" r="100" fill="#6fcec4" opacity=".09"/>
+<rect x="48" y="48" width="35" height="5" rx="2.5" fill="#6fcec4"/>
+<text x="96" y="55" fill="#6fcec4" font-family="Segoe UI,Arial,sans-serif" font-size="15" letter-spacing="3">JERONIMO701 / PROJECTS</text>
+<text x="48" y="145" fill="#f5f5fa" font-family="Segoe UI,Arial,sans-serif" font-size="48" font-weight="700">MultiTool Hub Engineers</text>
+<text x="50" y="205" fill="#c4cbd9" font-family="Segoe UI,Arial,sans-serif" font-size="23">Инструменты инженера · всё под рукой</text>
+</svg>
